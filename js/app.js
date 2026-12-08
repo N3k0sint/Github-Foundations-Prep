@@ -1218,6 +1218,16 @@ function renderTheoryModules() {
       </div>
     `;
 
+    // Attach column labels to theory table cells for responsive mobile card view
+    card.querySelectorAll('.theory-table').forEach(table => {
+      const headers = Array.from(table.querySelectorAll('thead th')).map(th => th.textContent.trim());
+      table.querySelectorAll('tbody tr').forEach(tr => {
+        Array.from(tr.children).forEach((td, idx) => {
+          if (headers[idx]) td.setAttribute('data-label', headers[idx]);
+        });
+      });
+    });
+
     // Accordion toggle on header click
     const header = card.querySelector('.theory-module-header');
     header.addEventListener('click', (e) => {
