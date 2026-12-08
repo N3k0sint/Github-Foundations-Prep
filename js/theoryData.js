@@ -36,7 +36,7 @@ export const THEORY_MODULES = [
   <li><strong>Staging Area (The Index):</strong> A staging file/area that stores information about what changes will go into your next commit. Changes move here via <code>git add</code>.</li>
   <li><strong>Local Repository (<code>.git</code> folder):</strong> The permanent database where Git records committed snapshots as immutable objects identified by cryptographic SHA hashes. Changes move here via <code>git commit</code>.</li>
 </ol>
-<p>Once pushed via <code>git push</code>, commits are mirrored on the <strong>Remote Repository</strong> (e.g., GitHub).</p>
+<p>Once pushed via <code>git push</code>, commits are mirrored on the <strong>Remote Repository</strong> (a copy of the repository hosted elsewhere, such as on GitHub, for collaboration and sync). Need command docs in the terminal? Run <code>git help</code> or <code>git help &lt;command&gt;</code>.</p>
         `
       },
       {
@@ -118,6 +118,12 @@ export const THEORY_MODULES = [
     </tr>
   </tbody>
 </table>
+<p><strong>GitHub Account & Markdown Essentials:</strong></p>
+<ul class="theory-list">
+  <li><strong>Escaping Reserved Characters:</strong> Use a backslash (<code>\*</code>, <code>\_</code>, <code>\#</code>) to display literal Markdown syntax characters.</li>
+  <li><strong>Nested Formatting:</strong> Combine italics and bold with <code>*Hello, **world**!*</code> (single <code>*</code> = italic, double <code>**</code> = bold).</li>
+  <li><strong>Slash Commands:</strong> Type <code>/code</code> in GitHub's Markdown editor to quickly insert a fenced code block.</li>
+</ul>
         `
       }
     ]
@@ -219,6 +225,11 @@ export const THEORY_MODULES = [
         content: `
 <p><strong>Git Tag:</strong> A permanent Git marker pointing to a specific commit in history. Can be lightweight (just a commit pointer) or annotated (stores tagger name, email, date, GPG signature, and message).</p>
 <p><strong>GitHub Release:</strong> A GitHub packaging feature built on top of a Git tag. It adds a formatted Markdown changelog/release notes and uploaded binary/distribution assets (e.g., compiled <code>.exe</code>, <code>.apk</code>, or tarballs) for users to download.</p>
+<ul class="theory-list">
+  <li><strong>GitHub Gists:</strong> Lightweight way to share and collaborate on small code snippets or Markdown text notes (can be public or secret/unlisted).</li>
+  <li><strong>GitHub Wiki:</strong> A collaborative documentation space separate from the repository's code; editable via the web interface by anyone with appropriate permissions (even read-access users if enabled) or via its backing <code>.wiki.git</code> repo.</li>
+  <li><strong>Read-Only PR Workflow:</strong> If you only have read access, <strong>fork</strong> the repo → <strong>clone</strong> your fork → <strong>commit</strong> changes → <strong>push</strong> to your fork → open a PR to upstream.</li>
+</ul>
         `
       }
     ]
@@ -261,6 +272,12 @@ export const THEORY_MODULES = [
 const tokenTimeout = 3600;
 \`\`\`</code></pre>
 <p>The PR author can click "Commit suggestion" to apply it directly to the branch from the GitHub web UI.</p>
+<ul class="theory-list">
+  <li><strong>Updating an Open PR:</strong> Push new commits directly to the PR's <strong>compare (head)</strong> branch—they automatically appear in the open PR.</li>
+  <li><strong>PR Tabs:</strong> <em>Conversation</em> (comments &amp; reviews), <em>Commits</em> (branch commit list), <em>Checks</em> (CI/CD status), and <em>Files changed</em> (line-by-line diff).</li>
+  <li><strong>Linking Activities:</strong> Link PRs and issues by mentioning <code>#number</code> in descriptions/comments, using closing keywords (<code>Closes #42</code>), or selecting items in the <strong>Development</strong> sidebar.</li>
+  <li><strong>Following Users:</strong> Follow a GitHub user to stay notified of their public activity in your feed.</li>
+</ul>
         `
       },
       {
@@ -271,8 +288,9 @@ const tokenTimeout = 3600;
   <li><strong>Table View:</strong> Spreadsheet layout to sort, group, and slice data across custom fields.</li>
   <li><strong>Board View:</strong> Traditional Kanban board with columns based on status or iterations.</li>
   <li><strong>Roadmap View:</strong> Gantt-style timeline visualization based on start and target dates.</li>
-  <li><strong>Custom Fields:</strong> Single-select, text, number, date, and iteration fields for sprint tracking.</li>
-  <li><strong>Built-in Workflows:</strong> Automatic status updates (e.g. moving items to "Done" when an issue closes).</li>
+  <li><strong>Custom Fields:</strong> <strong>Single select</strong> (ideal for Priority groupings like High/Medium/Low), <strong>Iteration</strong> (sequential phases/sprints), text, number, and date fields.</li>
+  <li><strong>Built-in Automation:</strong> The easiest way to automate a Project (e.g., auto-adding issues or moving items to "Done" when closed) without writing code.</li>
+  <li><strong>Danger Zone:</strong> Settings section (styled in red) for changing a Project's visibility, closing, or deleting it.</li>
 </ul>
         `
       },
@@ -282,8 +300,9 @@ const tokenTimeout = 3600;
 <p>In GitHub Organizations, members are organized into <strong>Teams</strong>:</p>
 <ul class="theory-list">
   <li><strong>Team Mentions:</strong> Mentioning <code>@org/team-name</code> notifies all team members.</li>
+  <li><strong>Team Maintainer:</strong> Role that allows adding and removing organization members to and from a team without needing full Org Owner rights.</li>
   <li><strong>Nested Teams & Inheritance:</strong> If Team A (Parent) has "Write" access to a repo, Team B (Child) nested under Team A <strong>automatically inherits "Write" access</strong>. Child permissions can be increased (e.g. Admin), but cannot be lower than parent permissions.</li>
-  <li><strong>Team Sync:</strong> In Enterprise plans, organization teams can sync automatically with security groups from Identity Providers (IdPs) like Okta or Microsoft Entra ID.</li>
+  <li><strong>Team Sync (Azure AD / Entra ID):</strong> Syncs org teams with IdP security groups. Configuring Azure AD Team Sync requires installation permissions: <em>Read all users' full profiles</em>, <em>Sign in and read user profile</em>, and <em>Read directory data</em>.</li>
 </ul>
         `
       },
@@ -295,6 +314,7 @@ const tokenTimeout = 3600;
   <li>Eliminates organizational silos between development teams.</li>
   <li>Allows engineers to submit PRs and contribute to other internal teams' repositories rather than waiting on backlogs.</li>
   <li>Leverages internal open documentation, peer code reviews, and transparent issue tracking.</li>
+  <li><strong>Success Metric:</strong> A strong rise in cross-team pull requests fixing bugs or improving software indicates a healthy, growing InnerSource program.</li>
 </ul>
         `
       }
@@ -357,7 +377,7 @@ const tokenTimeout = 3600;
       <td>
         • Scans commits, issues, and PRs for leaked API tokens, passwords, and private keys.<br>
         • <strong>Push Protection:</strong> Actively blocks commits containing high-confidence secrets on <code>git push</code>.<br>
-        • <em>Free on all public repositories</em> on GitHub.com.
+        • <em>Free on all public repositories</em> on GitHub.com. Open alerts are viewed under the repository's <strong>Security</strong> tab (alongside Security Advisories, Security Policy, Dependabot Alerts, and Code Scanning alerts).
       </td>
     </tr>
     <tr>
@@ -420,7 +440,7 @@ const tokenTimeout = 3600;
   <li><strong>Runner:</strong> The server/VM with the runner software installed that executes the jobs.</li>
   <li><strong>Job:</strong> A collection of steps that execute on the same runner. <strong>By default, jobs execute in parallel (concurrently).</strong> Use <code>needs: [job1]</code> for sequential execution.</li>
   <li><strong>Step:</strong> An individual task inside a job. Steps execute sequentially. A step runs either a shell command (<code>run:</code>) or a reusable action (<code>uses:</code>).</li>
-  <li><strong>Action:</strong> A standalone reusable unit of code (e.g. <code>actions/checkout@v4</code> or <code>actions/setup-node@v4</code>) published to GitHub Marketplace.</li>
+  <li><strong>Action:</strong> A standalone reusable unit of code (e.g. <code>actions/checkout@v4</code> or <code>actions/setup-node@v4</code>) published to GitHub Marketplace. Used for CI/CD, task automation, and Infrastructure as Code (IaC). Two primary custom action types: <strong>Container actions</strong> (bundle environment with code) and <strong>JavaScript actions</strong> (run directly on the runner without a container).</li>
 </ol>
         `
       },
@@ -484,7 +504,8 @@ const tokenTimeout = 3600;
   <li><strong>Configuration:</strong> Configured via <code>.devcontainer/devcontainer.json</code> (or <code>.devcontainer.json</code>).</li>
   <li><strong>Customizations:</strong> Maintainers configure installed VS Code extensions (<code>customizations.vscode.extensions</code>), ports to forward, and pre-run setup scripts (<code>postCreateCommand</code>).</li>
   <li><strong>Codespace Prebuilds:</strong> Pre-builds containers, compiles assets, and caches package dependencies so developers launch complex workspaces in seconds instead of waiting minutes for container construction.</li>
-  <li><strong>Lifecycle & Billing:</strong> Compute charges stop when idle (default idle timeout is 30 minutes). Stopped codespaces are automatically deleted after 30 days unless customized.</li>
+  <li><strong>Workspace Directory &amp; Limits:</strong> Cloned repositories are stored in the persistent <code>/workspaces</code> directory. You can create an <strong>unlimited</strong> number of Codespaces per repository or branch (subject to storage/policy).</li>
+  <li><strong>Lifecycle, Connectivity &amp; Billing:</strong> A Codespace's lifecycle is manual (created by the user until deleted). Because it runs remotely, losing internet connectivity suspends edit access until reconnected (saved work remains safe). Compute billing stops when idle (default 30 min) and stopped codespaces auto-delete after 30 days by default.</li>
 </ul>
         `
       },
@@ -493,7 +514,7 @@ const tokenTimeout = 3600;
         content: `
 <p><strong>GitHub Copilot</strong> is an AI-powered pair programmer trained on public code and natural language text:</p>
 <ul class="theory-list">
-  <li><strong>In-Editor Suggestions:</strong> Auto-completes lines and entire functions in real-time as you write code and comments.</li>
+  <li><strong>Supported IDEs &amp; Prompting:</strong> Officially supported in <strong>VS Code, Visual Studio, Xcode, JetBrains IDEs, and Neovim</strong>. Type a code comment or text, wait for ghost-text suggestions, and press <code>Tab</code> to accept.</li>
   <li><strong>Copilot Chat:</strong> Conversational assistant inside IDEs and GitHub.com supporting slash commands:
     <ul>
       <li><code>/explain</code>: Explains selected complex code or legacy functions.</li>

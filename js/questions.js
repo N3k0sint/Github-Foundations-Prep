@@ -1602,5 +1602,639 @@ export const QUESTION_BANK = [
     correctAnswer: [0],
     explanation: "GitHub standardized the default branch name to `main` for all newly created repositories across personal, organization, and enterprise accounts.",
     source: "GitHub Docs"
+  },
+
+  // ==========================================
+  // OFFICIAL MICROSOFT LEARN PRACTICE ASSESSMENT ADDITIONS (IDs 116-149)
+  // ==========================================
+  {
+    id: 116,
+    domain: DOMAINS.DOMAIN_1,
+    type: "single",
+    question: "Your team has been tracking data of all kinds since your InnerSource program went live three months ago. Which of the following metrics indicates your program is great and improving?",
+    options: [
+      "A growing rate of bug reports that are quickly closed because they cannot be reproduced.",
+      "A dramatic rise in pull requests that address bugs in your software.",
+      "A steady decline in new issues.",
+      "Time to open."
+    ],
+    correctAnswer: [1],
+    explanation: "A rise in impactful pull requests addressing bugs indicates that more people across the organization are motivated to improve software quality and are actively investing in contributing.",
+    source: "Official Microsoft Practice Assessment"
+  },
+  {
+    id: 117,
+    domain: DOMAINS.DOMAIN_1,
+    type: "single",
+    question: "What is a \"branch\" in Git?",
+    options: [
+      "A specific release version of a project.",
+      "A copy of the entire repository on a different server.",
+      "A separate timeline of commits for a specific feature or task.",
+      "A list of contributors to a repository."
+    ],
+    correctAnswer: [2],
+    explanation: "In Git, a branch is a separate timeline of commits that allows developers to work on specific features, bug fixes, or tasks independently without affecting the main codebase.",
+    source: "Official Microsoft Practice Assessment"
+  },
+  {
+    id: 118,
+    domain: DOMAINS.DOMAIN_3,
+    type: "single",
+    question: "How do you create a new issue in a GitHub repository?",
+    options: [
+      "By sending an email to the repository owner.",
+      "By writing a comment on an existing issue.",
+      "By clicking the \"New Issue\" button and providing details.",
+      "By modifying the \"master\" branch of the repository."
+    ],
+    correctAnswer: [2],
+    explanation: "To create a new issue, navigate to the repository's Issues tab, click the \"New Issue\" button, and provide a title, description, and any relevant labels or assignees.",
+    source: "Official Microsoft Practice Assessment"
+  },
+  {
+    id: 119,
+    domain: DOMAINS.DOMAIN_4,
+    type: "single",
+    question: "What's the appropriate repository permission role for contributors who need to actively push changes to your repository?",
+    options: [
+      "Admin",
+      "Write",
+      "Triage",
+      "Maintain"
+    ],
+    correctAnswer: [1],
+    explanation: "The `Write` permission role is the appropriate level for active contributors who need to create branches, push changes, and open or merge pull requests without granting administrative access.",
+    source: "Official Microsoft Practice Assessment"
+  },
+  {
+    id: 120,
+    domain: DOMAINS.DOMAIN_3,
+    type: "single",
+    question: "What does an iteration field help you do in GitHub Projects?",
+    options: [
+      "Allows you to keep track of the various changes made to an issue or pull request.",
+      "Allows you to reverse the changes you made to your Project.",
+      "Allows you to create sequential phases of your project and group issues and pull requests based on the phase.",
+      "Allows you to edit, reiterate, and automate your project as changes are made to issues and pull requests."
+    ],
+    correctAnswer: [2],
+    explanation: "Iteration fields enable organizing issues and pull requests into repeating, sequential blocks of time (such as sprints or project phases).",
+    source: "Official Microsoft Practice Assessment"
+  },
+  {
+    id: 121,
+    domain: DOMAINS.DOMAIN_3,
+    type: "single",
+    question: "What field can you use to create a Priority grouping like High, Medium, and Low in your GitHub Project?",
+    options: [
+      "Date",
+      "Single select",
+      "Iteration field",
+      "Issue"
+    ],
+    correctAnswer: [1],
+    explanation: "The Single select field allows you to define custom dropdown options (like High, Medium, Low) to group, filter, and prioritize items in your Project.",
+    source: "Official Microsoft Practice Assessment"
+  },
+  {
+    id: 122,
+    domain: DOMAINS.DOMAIN_3,
+    type: "single",
+    question: "What is the easiest way to add automation to your GitHub Project?",
+    options: [
+      "GraphQL API",
+      "Built-in Automation",
+      "GitHub Actions",
+      "GitHub Copilot"
+    ],
+    correctAnswer: [1],
+    explanation: "GitHub Projects include Built-in Automation workflows that make it easy to configure common tasks—such as automatically adding new issues or updating item status when PRs merge—without writing code.",
+    source: "Official Microsoft Practice Assessment"
+  },
+  {
+    id: 123,
+    domain: DOMAINS.DOMAIN_3,
+    type: "single",
+    question: "What is the name of the settings section for changing a project's visibility, deleting a project, or closing a project?",
+    options: [
+      "Red Zone",
+      "Visibility and Access",
+      "Danger Zone",
+      "More options"
+    ],
+    correctAnswer: [2],
+    explanation: "Each GitHub Project contains a \"Danger Zone\" settings area (highlighted in red) that holds critical options such as changing visibility, closing, or deleting the project.",
+    source: "Official Microsoft Practice Assessment"
+  },
+  {
+    id: 124,
+    domain: DOMAINS.DOMAIN_3,
+    type: "single",
+    question: "How do you create a GitHub Milestone for tracking project progress?",
+    options: [
+      "By creating a new branch and adding a milestone label.",
+      "By approving a release label associated with a pull request.",
+      "By creating a new release of the project.",
+      "By going to the \"Issues\" tab and selecting \"Milestones,\" then clicking \"New Milestone.\""
+    ],
+    correctAnswer: [3],
+    explanation: "To create a Milestone, open the repository's \"Issues\" tab, select \"Milestones\", and click \"New Milestone\" to set a title, description, and due date.",
+    source: "Official Microsoft Practice Assessment"
+  },
+  {
+    id: 125,
+    domain: DOMAINS.DOMAIN_3,
+    type: "single",
+    question: "How can you make commits to a Pull Request after it has been opened?",
+    options: [
+      "You cannot make any commits to a Pull Request after it's opened.",
+      "You must close the Pull Request and open a new one with the changes.",
+      "Commits can be made directly to the \"compare\" branch in the Pull Request.",
+      "Commits are made on the \"base\" branch and are automatically reflected in the Pull Request."
+    ],
+    correctAnswer: [2],
+    explanation: "You can continue pushing new commits to the \"compare\" (head) branch of an open Pull Request, and GitHub automatically updates the PR—commonly used to address code review feedback.",
+    source: "Official Microsoft Practice Assessment"
+  },
+  {
+    id: 126,
+    domain: DOMAINS.DOMAIN_3,
+    type: "single",
+    question: "What is the purpose of linking an activity to a Pull Request?",
+    options: [
+      "Linking an activity helps generate automated code suggestions.",
+      "Linking an activity connects the Pull Request to external repositories.",
+      "Linking an activity makes code reviews more complex and confusing.",
+      "Linking an activity creates connections between Pull Request discussions, issues, and other relevant entities."
+    ],
+    correctAnswer: [3],
+    explanation: "Linking activities provides context and traceability by connecting related issues, discussions, and other pull requests directly to the PR.",
+    source: "Official Microsoft Practice Assessment"
+  },
+  {
+    id: 127,
+    domain: DOMAINS.DOMAIN_2,
+    type: "single",
+    question: "What are GitHub Gists primarily used for?",
+    options: [
+      "Managing public repositories with version control.",
+      "Hosting large files for download.",
+      "Sharing and collaborating on small code snippets or text notes.",
+      "Creating private repositories for personal projects."
+    ],
+    correctAnswer: [2],
+    explanation: "GitHub Gists provide a simple way to share and collaborate on small code snippets, configuration files, or Markdown notes.",
+    source: "Official Microsoft Practice Assessment"
+  },
+  {
+    id: 128,
+    domain: DOMAINS.DOMAIN_2,
+    type: "single",
+    question: "Which of the following statements about GitHub Gists is true?",
+    options: [
+      "Gists can only contain code and programming-related content.",
+      "Gists are always public and cannot be made private.",
+      "Gists can include both code snippets and markdown-formatted text.",
+      "Gists have the same access controls as regular GitHub repositories."
+    ],
+    correctAnswer: [2],
+    explanation: "Gists are versatile and can store code snippets, Markdown-formatted text, and small files. Note that Gists can be public or secret (unlisted), not strictly public-only.",
+    source: "Official Microsoft Practice Assessment"
+  },
+  {
+    id: 129,
+    domain: DOMAINS.DOMAIN_2,
+    type: "single",
+    question: "How are GitHub Wiki pages edited and maintained?",
+    options: [
+      "Only repository owners have editing access to Wiki pages.",
+      "Wiki pages can only be edited using the command line interface (CLI).",
+      "Editing of Wiki pages is restricted to users with write access to the repository.",
+      "Any user with appropriate permissions can modify Wiki pages through the GitHub web interface."
+    ],
+    correctAnswer: [3],
+    explanation: "GitHub Wiki pages offer a web-based editing interface separate from the main Git codebase. If configured, even users with read access to a public repository can be permitted to edit Wiki pages.",
+    source: "Official Microsoft Practice Assessment"
+  },
+  {
+    id: 130,
+    domain: DOMAINS.DOMAIN_1,
+    type: "single",
+    question: "In Git terminology, what is a \"remote\"?",
+    options: [
+      "A local copy of a repository stored on your computer.",
+      "A separate branch used for experimental code.",
+      "A backup of your repository stored in a secure location.",
+      "A repository that tracks the same project but resides somewhere else."
+    ],
+    correctAnswer: [3],
+    explanation: "A remote (commonly named `origin`) is a reference to another copy of the repository hosted elsewhere (such as on GitHub) used for collaboration and synchronization.",
+    source: "Official Microsoft Practice Assessment"
+  },
+  {
+    id: 131,
+    domain: DOMAINS.DOMAIN_1,
+    type: "single",
+    question: "What Git command gives information about how to use Git?",
+    options: [
+      "git init",
+      "git status",
+      "git help",
+      "git info"
+    ],
+    correctAnswer: [2],
+    explanation: "`git help` (or `git help <command>`) displays documentation and usage information for Git commands directly in the terminal.",
+    source: "Official Microsoft Practice Assessment"
+  },
+  {
+    id: 132,
+    domain: DOMAINS.DOMAIN_3,
+    type: "single",
+    question: "What is the difference between an issue, discussion, and pull request in GitHub?",
+    options: [
+      "All three terms refer to the same thing in GitHub.",
+      "An issue is a way to discuss code changes, discussions are about project features, and pull requests are for bug reports.",
+      "Issues are for suggesting changes, discussions are for general project topics, and pull requests are for code review and merging.",
+      "An issue is for code review, discussions are for bug reports, and pull requests are for general project topics."
+    ],
+    correctAnswer: [2],
+    explanation: "Issues track actionable work (bugs, tasks, feature suggestions), Discussions are for broader community Q&A and open-ended topics, and Pull Requests are for proposing, reviewing, and merging code changes.",
+    source: "Official Microsoft Practice Assessment"
+  },
+  {
+    id: 133,
+    domain: DOMAINS.DOMAIN_1,
+    type: "single",
+    question: "What is a function you can execute on GitHub Mobile?",
+    options: [
+      "Create branches and pull requests.",
+      "Attach and remove release artifacts.",
+      "Add and clone repositories.",
+      "Manage, triage, and clear notifications from github.com."
+    ],
+    correctAnswer: [3],
+    explanation: "GitHub Mobile is designed for on-the-go collaboration: managing, triaging, and clearing notifications, reviewing/merging PRs, and responding to issues.",
+    source: "Official Microsoft Practice Assessment"
+  },
+  {
+    id: 134,
+    domain: DOMAINS.DOMAIN_1,
+    type: "single",
+    question: "How do you display certain reserved characters in Markdown, like asterisks (*) and underscores (_)?",
+    options: [
+      "Use three in a row, like *** or ___.",
+      "Escape them with a backslash, like \\* or \\_.",
+      "Unfortunately, this is not supported at this time.",
+      "Just type the asterisk and underscore; they will always show as literal characters."
+    ],
+    correctAnswer: [1],
+    explanation: "In Markdown, preceding a reserved formatting character with a backslash (`\\*`, `\\_`, `\\#`) escapes it so it renders literally instead of applying formatting.",
+    source: "Official Microsoft Practice Assessment"
+  },
+  {
+    id: 135,
+    domain: DOMAINS.DOMAIN_1,
+    type: "single",
+    question: "What slash command inserts a code block in GitHub Markdown?",
+    options: [
+      "/markdown",
+      "/code",
+      "/insertcode",
+      "/md"
+    ],
+    correctAnswer: [1],
+    explanation: "Typing `/code` in GitHub's Markdown editor (issues, PRs, comments) inserts a fenced code block.",
+    source: "Official Microsoft Practice Assessment"
+  },
+  {
+    id: 136,
+    domain: DOMAINS.DOMAIN_4,
+    type: "single",
+    question: "Where does a user authenticate after enabling SAML Single sign-on (SSO)?",
+    options: [
+      "With a GitHub login.",
+      "With the organization credentials.",
+      "With the Identity Provider (IdP).",
+      "With a personal login."
+    ],
+    correctAnswer: [2],
+    explanation: "When a member accesses resources in an organization protected by SAML SSO, GitHub redirects them to authenticate with the organization's external Identity Provider (IdP).",
+    source: "Official Microsoft Practice Assessment"
+  },
+  {
+    id: 137,
+    domain: DOMAINS.DOMAIN_4,
+    type: "single",
+    question: "You are an admin and want to enable team synchronization for your organization. What installation permission do you need to configure team synchronization for Azure AD (Microsoft Entra ID)?",
+    options: [
+      "Provide the tenant URL",
+      "Read all users' full profiles",
+      "Generate a valid Single Sign-on for Web Systems (SSWS) token",
+      "Enable SAML Single Sign-on (SSO)"
+    ],
+    correctAnswer: [1],
+    explanation: "To enable team synchronization with Azure AD (Microsoft Entra ID), the GitHub application installation requires permissions including 'Read all users' full profiles', 'Sign in and read user profile', and 'Read directory data'.",
+    source: "Official Microsoft Practice Assessment"
+  },
+  {
+    id: 138,
+    domain: DOMAINS.DOMAIN_4,
+    type: "single",
+    question: "What set of settings is included in the \"Security\" tab for a repository?",
+    options: [
+      "Security Advisories, Security Policy, and Code scanning alerts.",
+      "GDPR Compliance, Security Advisories, Security Policy, and Code scanning alerts.",
+      "Dependabot Alerts, Security Policy, and Code scanning alerts.",
+      "Security Advisories, Dependabot Alerts, Security Policy, and Code scanning alerts."
+    ],
+    correctAnswer: [3],
+    explanation: "The repository Security tab centralizes Security Policy (`SECURITY.md`), Security Advisories, Dependabot Alerts, Code scanning alerts, and Secret scanning alerts.",
+    source: "Official Microsoft Practice Assessment"
+  },
+  {
+    id: 139,
+    domain: DOMAINS.DOMAIN_4,
+    type: "single",
+    question: "Someone has inadvertently committed a sensitive API key, triggering an alert. Where can you find the open alerts?",
+    options: [
+      "The files and line numbers will show a red exclamation mark next to them on github.com.",
+      "Selecting the \"Security\" tab at the top of a repository's page.",
+      "The alert is only shared to the repository owner with an email and is not visible anywhere else.",
+      "Selecting the \"Open Security Alerts\" warning at the top of the repository's page."
+    ],
+    correctAnswer: [1],
+    explanation: "Users with appropriate permissions can view all open secret scanning alerts and references to affected code in the repository's \"Security\" tab.",
+    source: "Official Microsoft Practice Assessment"
+  },
+  {
+    id: 140,
+    domain: DOMAINS.DOMAIN_4,
+    type: "single",
+    question: "As an organization owner, you want to ensure that everyone who is signed in to your corporate network can access the GitHub website without requiring additional credentials. Which technology would you enable to accomplish this?",
+    options: [
+      "Single sign-on",
+      "Two-factor authentication",
+      "Personal Access Tokens",
+      "SSH keys"
+    ],
+    correctAnswer: [0],
+    explanation: "Single sign-on (SSO) allows users already authenticated with the corporate Identity Provider to access GitHub seamlessly without maintaining separate credentials.",
+    source: "Official Microsoft Practice Assessment"
+  },
+  {
+    id: 141,
+    domain: DOMAINS.DOMAIN_3,
+    type: "single",
+    question: "On the GitHub platform, how can you stay up to date and notified with a user's public activity?",
+    options: [
+      "By following an organization",
+      "By following the user",
+      "By subscribing to the user's feed",
+      "By subscribing to an organization's feed"
+    ],
+    correctAnswer: [1],
+    explanation: "Following a GitHub user shows their public activity (such as repositories they create or star) in your personal dashboard feed.",
+    source: "Official Microsoft Practice Assessment"
+  },
+  {
+    id: 142,
+    domain: DOMAINS.DOMAIN_2,
+    type: "single",
+    question: "What steps are required to create a pull request if you only have read access to a repository?",
+    options: [
+      "Send a patch file to maintainers via email.",
+      "Clone a repo, commit changes, and force push.",
+      "Get accepted as a team member.",
+      "Fork a repo, clone it, commit changes, and push to your fork."
+    ],
+    correctAnswer: [3],
+    explanation: "With read-only access, you cannot push directly to the upstream repository. Instead, you fork the repo to your own account, clone your fork, commit your changes, push to your fork, and open a Pull Request back to the upstream repo.",
+    source: "Official Microsoft Practice Assessment"
+  },
+  {
+    id: 143,
+    domain: DOMAINS.DOMAIN_3,
+    type: "single",
+    question: "You have been requested to review a pull request. As you read through it, you notice several minor coding errors and typos. How should you handle the review?",
+    options: [
+      "Start a review and fix obvious typos inline. Add comments in places that require further discussion or offer educational value. Complete the review with changes requested.",
+      "Leave single comments for each issue you come across, do not change the code, and approve the pull request if you trust the author.",
+      "Reject and close the pull request immediately so no bugs can accidentally be merged.",
+      "Push directly to the main branch to bypass the pull request."
+    ],
+    correctAnswer: [0],
+    explanation: "Best practice for constructive PR reviews is to batch feedback in a formal review, suggest inline fixes for minor typos, add helpful discussion comments where needed, and submit with 'Request changes'.",
+    source: "Official Microsoft Practice Assessment"
+  },
+  {
+    id: 144,
+    domain: DOMAINS.DOMAIN_6,
+    type: "single",
+    question: "What are some supported integrated development environments (IDEs) for GitHub Copilot?",
+    options: [
+      "Only Visual Studio Code and Visual Studio",
+      "Visual Studio Code, Visual Studio, Xcode, JetBrains, and Neovim",
+      "Visual Studio Code, Visual Studio, Spyder, Eclipse",
+      "Visual Studio Code, Visual Studio, Jupyter, NetBeans, Notepad++"
+    ],
+    correctAnswer: [1],
+    explanation: "GitHub Copilot officially supports Visual Studio Code, Visual Studio, Xcode, JetBrains IDEs, and Neovim (among others). Note: Microsoft's practice assessment explanation also explicitly lists VS Code, Visual Studio, Xcode, JetBrains IDEs, and Neovim.",
+    source: "Official Microsoft Practice Assessment & GitHub Docs"
+  },
+  {
+    id: 145,
+    domain: DOMAINS.DOMAIN_6,
+    type: "single",
+    question: "Which of the following is a valid way to prompt GitHub Copilot for a suggestion in the IDE?",
+    options: [
+      "Type a code comment or text in a markdown file. Wait for a suggestion to appear. Press the 'Tab' key to accept the suggestion.",
+      "Navigate to github.com, select the Copilot Chat window and enter a question.",
+      "Highlight the code with your mouse, open the command palette, and select the 'GitHub Copilot' option to print a PDF.",
+      "Copilot cannot be prompted for suggestions; it only runs during GitHub Actions builds."
+    ],
+    correctAnswer: [0],
+    explanation: "In your IDE, typing a descriptive comment or starting to write code prompts Copilot to generate an inline ghost-text suggestion, which you accept by pressing `Tab`.",
+    source: "Official Microsoft Practice Assessment"
+  },
+  {
+    id: 146,
+    domain: DOMAINS.DOMAIN_6,
+    type: "single",
+    question: "Which directory is the cloned repository placed in after creating a GitHub Codespace?",
+    options: [
+      "`/workspaces` directory",
+      "`/temp` directory",
+      "`~/.bashrc` directory",
+      "`/linux` directory"
+    ],
+    correctAnswer: [0],
+    explanation: "In GitHub Codespaces, persistent storage is mapped to the `/workspaces` directory so your cloned repository is preserved across container rebuilds.",
+    source: "Official Microsoft Practice Assessment"
+  },
+  {
+    id: 147,
+    domain: DOMAINS.DOMAIN_6,
+    type: "single",
+    question: "What's the maximum number of Codespaces that you can create per repository or branch?",
+    options: [
+      "You can only create two Codespaces.",
+      "You can create a total of ten Codespaces.",
+      "You can create a total of thirty Codespaces.",
+      "You can create an unlimited number of Codespaces."
+    ],
+    correctAnswer: [3],
+    explanation: "You can create an unlimited number of Codespaces per repository or branch, subject to your account's storage and organization policy limits.",
+    source: "Official Microsoft Practice Assessment"
+  },
+  {
+    id: 148,
+    domain: DOMAINS.DOMAIN_6,
+    type: "single",
+    question: "What defines the lifecycle of a GitHub Codespace?",
+    options: [
+      "It is completely manual. It begins when you create a Codespace and ends when you delete it.",
+      "It is automated and exists only as long as a repository has a Codespace configuration file.",
+      "Every new repository comes with a default Codespace that is deleted after 30 days.",
+      "Codespace lifecycles are tied directly to creating and closing pull requests."
+    ],
+    correctAnswer: [0],
+    explanation: "A Codespace's lifecycle starts when you manually create it and ends when you delete it (or when an organization/account retention policy removes an inactive one).",
+    source: "Official Microsoft Practice Assessment"
+  },
+  {
+    id: 149,
+    domain: DOMAINS.DOMAIN_5,
+    type: "single",
+    question: "What are the two types of custom GitHub Actions?",
+    options: [
+      "Container actions and JavaScript actions",
+      "Embedded actions and container actions",
+      "Workflows and triggers",
+      "Events and jobs"
+    ],
+    correctAnswer: [0],
+    explanation: "Custom GitHub Actions can be built as Docker Container actions (which package the environment with the action's code) or JavaScript actions (which run directly on the runner machine without bundling a container environment), in addition to composite actions.",
+    source: "Official Microsoft Practice Assessment"
+  },
+  {
+    id: 150,
+    domain: DOMAINS.DOMAIN_4,
+    type: "single",
+    question: "You want to grant a user permissions to add and remove organization members to and from a team. Which permission would you need to grant that user?",
+    options: [
+      "Admin permission on all related repositories",
+      "Maintain permission on at least one related repository",
+      "Organization billing manager",
+      "Team maintainer"
+    ],
+    correctAnswer: [3],
+    explanation: "The Team maintainer role allows a user to manage team membership—adding and removing organization members to and from a team—without granting full organization owner privileges.",
+    source: "Official Microsoft Practice Assessment"
+  },
+  {
+    id: 151,
+    domain: DOMAINS.DOMAIN_1,
+    type: "single",
+    question: "What is the main difference between centralized and distributed version control systems?",
+    options: [
+      "Centralized systems use a centralized server for code storage, while distributed systems do not require a server.",
+      "Centralized systems are faster than distributed systems in handling large projects.",
+      "Distributed systems rely on cloud-based storage, while centralized systems use local repositories.",
+      "Centralized systems provide stronger security measures compared to distributed systems."
+    ],
+    correctAnswer: [0],
+    explanation: "Centralized VCS (like SVN) relies on a single central server to store versioned files, whereas Distributed VCS (like Git) gives every contributor a complete local repository so they can work and synchronize without requiring a central server.",
+    source: "Official Microsoft Practice Assessment"
+  },
+  {
+    id: 152,
+    domain: DOMAINS.DOMAIN_1,
+    type: "single",
+    question: "Which Markdown snippet produces italicized text with the word \"world\" also bolded (*Hello, **world**!*)?",
+    options: [
+      "*Hello, *world*!*",
+      "**Hello, *world*!**",
+      "*Hello, **world**!*",
+      "#### Hello, world!"
+    ],
+    correctAnswer: [2],
+    explanation: "Single asterisks (`*...*`) italicize text and double asterisks (`**...**`) bold text. Nesting `**world**` inside `*Hello, ...!*` renders the entire phrase in italics with `world` in bold italics.",
+    source: "Official Microsoft Practice Assessment"
+  },
+  {
+    id: 153,
+    domain: DOMAINS.DOMAIN_6,
+    type: "single",
+    question: "What happens if you lose internet connectivity while using a GitHub Codespace?",
+    options: [
+      "If the connection to the internet is lost while working in a Codespace, edit access is lost until connectivity is recovered.",
+      "Codespaces don't require an internet connection; you can access and edit your Codespace offline.",
+      "If you lose internet connection while working on your Codespace, all your unsaved changes are permanently deleted.",
+      "Nothing happens; everything continues executing locally regardless of internet access."
+    ],
+    correctAnswer: [0],
+    explanation: "Because a Codespace runs remotely in the cloud, it requires an active internet connection. If connectivity drops, you lose edit access until you reconnect, while your remote environment and saved state remain intact.",
+    source: "Official Microsoft Practice Assessment"
+  },
+  {
+    id: 154,
+    domain: DOMAINS.DOMAIN_5,
+    type: "single",
+    question: "What is the primary function of a GitHub Action?",
+    options: [
+      "To automate software development tasks.",
+      "To facilitate continuous integration and continuous delivery (CI/CD).",
+      "To integrate infrastructure as code within your project's context.",
+      "All of the above."
+    ],
+    correctAnswer: [3],
+    explanation: "GitHub Actions is an automation platform supporting CI/CD pipelines, administrative/development task automation, and Infrastructure as Code (IaC) workflows.",
+    source: "Official Microsoft Practice Assessment"
+  },
+  {
+    id: 155,
+    domain: DOMAINS.DOMAIN_3,
+    type: "single",
+    question: "How can you link a Pull Request (PR) to a GitHub Issue?",
+    options: [
+      "Mention the PR or issue number (e.g. #42) in the description or comment.",
+      "Select the related PR or issue in the \"Development\" sidebar section.",
+      "Use a closing keyword like `Fixes #42` in the PR description.",
+      "All of the above."
+    ],
+    correctAnswer: [3],
+    explanation: "On GitHub, you can reference and link PRs and issues by mentioning `#number` in descriptions or comments, using closing keywords (`Closes #42`), or manually linking them via the \"Development\" section in the sidebar.",
+    source: "Official Microsoft Practice Assessment"
+  },
+  {
+    id: 156,
+    domain: DOMAINS.DOMAIN_3,
+    type: "single",
+    question: "What is the purpose of the various tabs (Files changed, Conversation, Commits, Checks) in a GitHub Pull Request?",
+    options: [
+      "They are decorative elements that enhance the Pull Request interface.",
+      "They provide additional information about the author's personal profile.",
+      "They display the repository's static README content only.",
+      "They offer context, code changes, commit history, and discussions related to the Pull Request."
+    ],
+    correctAnswer: [3],
+    explanation: "Pull Request tabs organize code review information: Conversation holds comments and reviews, Commits lists the branch's commits, Checks shows CI/CD status, and Files changed displays the line-by-line diff.",
+    source: "Official Microsoft Practice Assessment"
+  },
+  {
+    id: 157,
+    domain: DOMAINS.DOMAIN_2,
+    type: "single",
+    question: "What is the primary purpose of GitHub Wiki pages?",
+    options: [
+      "Storing and managing large binary files.",
+      "Tracking issues and bugs within a repository.",
+      "Hosting a collaborative documentation space for a project.",
+      "Showcasing isolated code snippets for public viewing."
+    ],
+    correctAnswer: [2],
+    explanation: "GitHub Wikis provide a dedicated, collaborative documentation space separate from the main repository code, ideal for user guides, architecture notes, and project handbooks.",
+    source: "Official Microsoft Practice Assessment"
   }
 ];
