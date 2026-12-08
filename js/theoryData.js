@@ -123,6 +123,7 @@ export const THEORY_MODULES = [
   <li><strong>Escaping Reserved Characters:</strong> Use a backslash (<code>\*</code>, <code>\_</code>, <code>\#</code>) to display literal Markdown syntax characters.</li>
   <li><strong>Nested Formatting:</strong> Combine italics and bold with <code>*Hello, **world**!*</code> (single <code>*</code> = italic, double <code>**</code> = bold).</li>
   <li><strong>Slash Commands:</strong> Type <code>/code</code> in GitHub's Markdown editor to quickly insert a fenced code block.</li>
+  <li><strong>Inline HTML:</strong> Markdown is not a full replacement for HTML—if Markdown lacks a formatting feature (such as on GitHub Pages or READMEs), you can <strong>add HTML inline</strong> directly in the Markdown file.</li>
 </ul>
         `
       }

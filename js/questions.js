@@ -2236,5 +2236,50 @@ export const QUESTION_BANK = [
     correctAnswer: [2],
     explanation: "GitHub Wikis provide a dedicated, collaborative documentation space separate from the main repository code, ideal for user guides, architecture notes, and project handbooks.",
     source: "Official Microsoft Practice Assessment"
+  },
+  {
+    id: 158,
+    domain: DOMAINS.DOMAIN_1,
+    type: "single",
+    question: "How does Git help with collaboration among multiple developers?",
+    options: [
+      "Git assigns tasks to developers and tracks their progress.",
+      "Git automatically resolves all conflicts in code changes.",
+      "Git provides a platform for real-time voice communication.",
+      "Git allows developers to work on their own copies of a project and merge changes seamlessly."
+    ],
+    correctAnswer: [3],
+    explanation: "Git enables distributed version control so multiple developers can work concurrently on their own local copies and branches, then merge changes together.",
+    source: "Official Microsoft Practice Assessment"
+  },
+  {
+    id: 159,
+    domain: DOMAINS.DOMAIN_1,
+    type: "single",
+    question: "In Git, what is a \"commit\" used for?",
+    options: [
+      "A remote server where code is stored.",
+      "A record of changes to a repository's history.",
+      "An external plugin to integrate with other services.",
+      "A summary of issues and bugs in a project."
+    ],
+    correctAnswer: [1],
+    explanation: "A commit records a snapshot of your repository at a specific point in time, forming a permanent entry in the project's version history.",
+    source: "Official Microsoft Practice Assessment"
+  },
+  {
+    id: 160,
+    domain: DOMAINS.DOMAIN_2,
+    type: "single",
+    question: "You would like to include an HTML snippet in your GitHub Pages website, but Markdown doesn't offer a way to render it. What should you do?",
+    options: [
+      "Just add the HTML inline.",
+      "Cut the content; if it's not supported in Markdown, it shouldn't be included.",
+      "Open an issue requesting Markdown support for your specialized scenario.",
+      "Create a separate .md file in the same branch and link it to your original content."
+    ],
+    correctAnswer: [0],
+    explanation: "Markdown is not a complete replacement for HTML—GitHub Flavored Markdown allows adding raw HTML tags inline when you need formatting or elements not natively supported by Markdown.",
+    source: "Official Microsoft Practice Assessment"
   }
 ];

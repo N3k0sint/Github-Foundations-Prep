@@ -8,7 +8,7 @@ Interactive, high-yield practice assessment simulator for the **GitHub Foundatio
 
 ## Key Features
 
-1. **157 High-Yield Question Bank**:
+1. **160 High-Yield Question Bank**:
    - Covers all 6 official exam domains.
    - Includes real question patterns from the Official Microsoft Practice Assessment.
    - Question types: **Single-Choice**, **Multi-Select**, and **True / False drills**.
@@ -58,7 +58,7 @@ Github-Foundations-Prep/
 │   └── style.css           # GitHub Primer design system, dark/light theme
 ├── js/
 │   ├── app.js              # Application state, router, exam controller
-│   ├── questions.js        # 157 questions across 6 domains
+│   ├── questions.js        # 160 questions across 6 domains
 │   ├── studyData.js        # Git & GitHub CLI reference data
 │   ├── theoryData.js       # Theory modules for all 6 domains
 │   ├── terminalEngine.js   # In-browser virtual Linux/Git engine
