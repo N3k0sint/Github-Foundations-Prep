@@ -2932,13 +2932,67 @@ body:has(#screen-lab.active) .app-header {
     grid-template-columns: 1fr;
   }
 
+  .study-hero {
+    padding: 1.25rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .study-hero h2 {
+    font-size: 1.35rem;
+  }
+
   .study-nav-bar {
     gap: 0.25rem;
+    margin-bottom: 1.25rem;
   }
 
   .study-subtab {
     padding: 0.65rem 0.75rem;
     font-size: 0.82rem;
+  }
+
+  .theory-module-header {
+    padding: 1rem 1.15rem;
+  }
+
+  .theory-module-header h3 {
+    font-size: 1.05rem;
+  }
+
+  .theory-sections-body {
+    padding: 1rem 1.15rem;
+    gap: 1.35rem;
+  }
+
+  .theory-section-box {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .theory-table {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    font-size: 0.82rem;
+  }
+
+  .theory-table th,
+  .theory-table td {
+    padding: 0.55rem 0.65rem;
+  }
+
+  .theory-table code,
+  .theory-list code,
+  .theory-section-box code {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .theory-callout {
+    padding: 0.85rem 1rem;
+    font-size: 0.84rem;
   }
 
   .commands-grid {
