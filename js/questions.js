@@ -7,7 +7,8 @@ export const DOMAINS = {
   DOMAIN_3: "Domain 3: Collaboration & Project Management (15-20%)",
   DOMAIN_4: "Domain 4: Security, Privacy & Compliance (15-20%)",
   DOMAIN_5: "Domain 5: GitHub Actions & Automation (10-15%)",
-  DOMAIN_6: "Domain 6: Modern GitHub Features (Copilot, Codespaces, CLI) (10-15%)"
+  DOMAIN_6: "Domain 6: Modern GitHub Features (Copilot, Codespaces, CLI) (10-15%)",
+  DOMAIN_7: "Domain 7: Explore the GitHub Community (5-10%)"
 };
 
 export const QUESTION_BANK = [
@@ -246,7 +247,7 @@ export const QUESTION_BANK = [
   },
   {
     id: 18,
-    domain: DOMAINS.DOMAIN_1,
+    domain: DOMAINS.DOMAIN_7,
     type: "single",
     question: "What is InnerSource?",
     options: [
@@ -1125,7 +1126,7 @@ export const QUESTION_BANK = [
   },
   {
     id: 80,
-    domain: DOMAINS.DOMAIN_2,
+    domain: DOMAINS.DOMAIN_7,
     type: "single",
     question: "What is the purpose of pinning a repository or gist on your GitHub profile?",
     options: [
@@ -1205,7 +1206,7 @@ export const QUESTION_BANK = [
   },
   {
     id: 86,
-    domain: DOMAINS.DOMAIN_2,
+    domain: DOMAINS.DOMAIN_7,
     type: "boolean",
     question: "True or False: Creating a special repository named exactly after your GitHub username with a `README.md` file will display that README on your public GitHub profile.",
     options: ["True", "False"],
@@ -1215,7 +1216,7 @@ export const QUESTION_BANK = [
   },
   {
     id: 87,
-    domain: DOMAINS.DOMAIN_3,
+    domain: DOMAINS.DOMAIN_7,
     type: "single",
     question: "What is the primary difference between a repository Star and a repository Watch on GitHub?",
     options: [
@@ -1365,7 +1366,7 @@ export const QUESTION_BANK = [
   },
   {
     id: 98,
-    domain: DOMAINS.DOMAIN_2,
+    domain: DOMAINS.DOMAIN_7,
     type: "single",
     question: "Which file located in `.github/` allows you to customize the default funding links (such as GitHub Sponsors, Patreon, or Open Collective) displayed in the 'Sponsor this project' button on your repository?",
     options: [
@@ -1609,7 +1610,7 @@ export const QUESTION_BANK = [
   // ==========================================
   {
     id: 116,
-    domain: DOMAINS.DOMAIN_1,
+    domain: DOMAINS.DOMAIN_7,
     type: "single",
     question: "Your team has been tracking data of all kinds since your InnerSource program went live three months ago. Which of the following metrics indicates your program is great and improving?",
     options: [
@@ -1984,7 +1985,7 @@ export const QUESTION_BANK = [
   },
   {
     id: 141,
-    domain: DOMAINS.DOMAIN_3,
+    domain: DOMAINS.DOMAIN_7,
     type: "single",
     question: "On the GitHub platform, how can you stay up to date and notified with a user's public activity?",
     options: [
@@ -2281,5 +2282,99 @@ export const QUESTION_BANK = [
     correctAnswer: [0],
     explanation: "Markdown is not a complete replacement for HTML—GitHub Flavored Markdown allows adding raw HTML tags inline when you need formatting or elements not natively supported by Markdown.",
     source: "Official Microsoft Practice Assessment"
+  },
+
+  // ==========================================
+  // DOMAIN 7: EXPLORE THE GITHUB COMMUNITY (5-10%)
+  // ==========================================
+  {
+    id: 161,
+    domain: DOMAINS.DOMAIN_7,
+    type: "single",
+    question: "What is the primary purpose of GitHub Sponsors?",
+    options: [
+      "To allow the community and organizations to financially support open-source developers and projects directly on GitHub.",
+      "To sell proprietary software licenses through the GitHub Actions runner.",
+      "To purchase additional private repository storage for personal accounts.",
+      "To automatically assign paid reviewers to every pull request."
+    ],
+    correctAnswer: [0],
+    explanation: "GitHub Sponsors enables individuals and organizations to financially invest in the open-source contributors and maintainers they depend on. Personal account sponsorships carry 0% fees (100% goes to the maintainer), while organization sponsorships can incur up to 6% in processing fees.",
+    source: "Microsoft Learn GH-900 & GitHub Docs"
+  },
+  {
+    id: 162,
+    domain: DOMAINS.DOMAIN_7,
+    type: "single",
+    question: "How can repository maintainers make an open-source project more discoverable to other developers on GitHub?",
+    options: [
+      "Add descriptive Repository Topics, a clear description, a thorough README.md, and an open-source LICENSE.",
+      "Set the repository visibility to Private and disable Issues.",
+      "Rename the default branch to a random cryptographic hash.",
+      "Remove all tags and releases from the repository."
+    ],
+    correctAnswer: [0],
+    explanation: "Repository Topics act as searchable tags (e.g., `react`, `cli`, `machine-learning`) that categorize projects on GitHub Explore and search results. Combined with a clear description, README, and open-source license, topics maximize discoverability.",
+    source: "Microsoft Learn GH-900 & GitHub Docs"
+  },
+  {
+    id: 163,
+    domain: DOMAINS.DOMAIN_7,
+    type: "multiple",
+    question: "Which of the following are ways GitHub supports and advances open-source projects? (Select THREE)",
+    options: [
+      "Providing free public repositories with unlimited collaborators",
+      "Offering free GitHub Actions minutes and Secret Scanning on public repositories",
+      "Enabling community funding through GitHub Sponsors",
+      "Requiring all open-source repositories to purchase an Enterprise Cloud license"
+    ],
+    correctAnswer: [0, 1, 2],
+    explanation: "GitHub supports open source by offering free public repositories, free GitHub Actions CI/CD minutes for public repos, free Dependabot and Secret Scanning alerts, and GitHub Sponsors.",
+    source: "Microsoft Learn GH-900"
+  },
+  {
+    id: 164,
+    domain: DOMAINS.DOMAIN_7,
+    type: "single",
+    question: "What is the purpose of adding a `CODE_OF_CONDUCT.md` file to an open-source repository?",
+    options: [
+      "It defines community standards and expected behavior for contributors and maintainers to foster an inclusive, welcoming environment.",
+      "It specifies the compiler flags and linter rules required to build the project.",
+      "It lists the IP addresses allowed to push commits to the main branch.",
+      "It replaces the software copyright LICENSE file."
+    ],
+    correctAnswer: [0],
+    explanation: "A `CODE_OF_CONDUCT.md` file communicates standards for respectful behavior and how unacceptable conduct is handled, helping open-source communities stay welcoming and safe.",
+    source: "GitHub Docs (Community Health Files)"
+  },
+  {
+    id: 165,
+    domain: DOMAINS.DOMAIN_7,
+    type: "single",
+    question: "Which issue label convention is commonly used by open-source maintainers to help new contributors find approachable starter tasks?",
+    options: [
+      "`good first issue`",
+      "`critical-blocker`",
+      "`admin-only`",
+      "`wontfix`"
+    ],
+    correctAnswer: [0],
+    explanation: "GitHub highlights issues labeled `good first issue` across repository pages and GitHub Explore to help first-time open-source contributors find beginner-friendly ways to contribute.",
+    source: "GitHub Docs (Open Source Guides)"
+  },
+  {
+    id: 166,
+    domain: DOMAINS.DOMAIN_7,
+    type: "single",
+    question: "When should you use a Template Repository instead of Forking a repository?",
+    options: [
+      "When you want to start a brand-new independent project with the same directory structure and files, but with a single clean initial commit and no upstream link.",
+      "When you want to fix a bug in someone else's project and submit a Pull Request back to the original repository.",
+      "When you want to mirror every future commit from the upstream repository automatically.",
+      "When you do not have a GitHub account."
+    ],
+    correctAnswer: [0],
+    explanation: "Use a **Fork** when contributing changes back to an upstream project via Pull Requests. Use a **Template Repository** when scaffolding a new, independent project with a clean commit history.",
+    source: "Microsoft Learn GH-900 & GitHub Docs"
   }
 ];

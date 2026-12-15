@@ -8,13 +8,13 @@ Interactive, high-yield practice assessment simulator for the **GitHub Foundatio
 
 ## Key Features
 
-1. **160 High-Yield Question Bank**:
-   - Covers all 6 official exam domains.
+1. **166 High-Yield Question Bank**:
+   - Covers all 7 official exam domains.
    - Includes real question patterns from the Official Microsoft Practice Assessment.
    - Question types: **Single-Choice**, **Multi-Select**, and **True / False drills**.
 
 2. **Interactive Study Hub & Comprehensive Theory**:
-   - In-depth conceptual study modules for all 6 exam domains (DVCS architecture, commit objects & HEAD, fast-forward vs 3-way merges, GitHub Flow, repository governance files, issues vs discussions, Projects, teams & InnerSource, 2FA/SAML/EMU, GHAS, Actions CI/CD, Codespaces & Copilot).
+   - In-depth conceptual study modules for all 7 exam domains (DVCS architecture, commit objects & HEAD, fast-forward vs 3-way merges, GitHub Flow, repository governance files, issues vs discussions, Projects, teams & InnerSource, 2FA/SAML/EMU, GHAS, Actions CI/CD, Codespaces, Copilot & GitHub Community).
    - **Git CLI Cheatsheet**, **GitHub CLI (`gh`) Reference**, **Visual Architecture Diagrams**, **Repository Files Guide**.
 
 3. **Interactive Terminal Lab (In-Browser Git Simulator)**:
@@ -58,9 +58,9 @@ Github-Foundations-Prep/
 │   └── style.css           # GitHub Primer design system, dark/light theme
 ├── js/
 │   ├── app.js              # Application state, router, exam controller
-│   ├── questions.js        # 160 questions across 6 domains
+│   ├── questions.js        # 166 questions across 7 domains
 │   ├── studyData.js        # Git & GitHub CLI reference data
-│   ├── theoryData.js       # Theory modules for all 6 domains
+│   ├── theoryData.js       # Theory modules for all 7 domains
 │   ├── terminalEngine.js   # In-browser virtual Linux/Git engine
 │   └── labLessons.js       # Guided lab scenarios & auto-graders
 ├── package.json
@@ -79,6 +79,7 @@ Github-Foundations-Prep/
 | Domain 4 | Security, Privacy & Compliance | 15–20% |
 | Domain 5 | GitHub Actions & Automation | 10–15% |
 | Domain 6 | Modern Features (Copilot, Codespaces, CLI) | 10–15% |
+| Domain 7 | Explore the GitHub Community | 5–10% |
 
 ---
 

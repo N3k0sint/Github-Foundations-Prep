@@ -542,5 +542,54 @@ const tokenTimeout = 3600;
         `
       }
     ]
+  },
+  {
+    id: "theory-domain-7",
+    domain: "Domain 7",
+    title: "Explore the GitHub Community & Open Source",
+    summary: "Open-source benefits, GitHub Sponsors, repository discoverability (Topics, Stars, Pinning), Marketplace, and InnerSource.",
+    sections: [
+      {
+        heading: "1. Open-Source Benefits & How GitHub Supports Open Source",
+        content: `
+<p>Open-source software thrives on public transparency, peer review, and global collaboration. GitHub actively supports open-source projects with:</p>
+<ul class="theory-list">
+  <li><strong>Free Public Hosting &amp; CI/CD:</strong> Unlimited public repositories, unlimited collaborators, free GitHub Actions minutes, and free GitHub Pages hosting.</li>
+  <li><strong>Free Security Tooling:</strong> Free Dependabot alerts and Secret Scanning on all public repositories to protect the software supply chain.</li>
+  <li><strong>Community Health Files:</strong> <code>CODE_OF_CONDUCT.md</code> (sets welcoming behavior standards), <code>CONTRIBUTING.md</code> (how to contribute), and <code>LICENSE</code> (grants legal permission to use/modify/share).</li>
+  <li><strong>Starter Labels:</strong> Using <code>good first issue</code> and <code>help wanted</code> labels surfaces approachable tasks to new contributors.</li>
+</ul>
+        `
+      },
+      {
+        heading: "2. GitHub Sponsors & Funding (`FUNDING.yml`)",
+        content: `
+<ul class="theory-list">
+  <li><strong>GitHub Sponsors:</strong> Allows individuals and companies to financially support open-source developers and organizations directly on GitHub (0% fees for personal account sponsorships; up to 6% processing fees for organization sponsorships).</li>
+  <li><strong><code>.github/FUNDING.yml</code>:</strong> Configuration file that displays a <strong>Sponsor</strong> button on the repository linking to GitHub Sponsors, Patreon, Open Collective, or custom funding URLs.</li>
+</ul>
+        `
+      },
+      {
+        heading: "3. Discoverability, Following & GitHub Marketplace",
+        content: `
+<ul class="theory-list">
+  <li><strong>Repository Topics:</strong> Searchable tags (e.g. <code>javascript</code>, <code>cli</code>) added to a repository to help users discover projects via GitHub Explore and search.</li>
+  <li><strong>Stars vs. Watching vs. Following:</strong> <strong>Star</strong> = bookmark/appreciation; <strong>Watch</strong> = subscribe to repo notifications; <strong>Follow</strong> = follow a user or organization to see their public activity in your dashboard feed.</li>
+  <li><strong>Profile Showcase:</strong> Pin up to <strong>6 repositories or gists</strong> on your profile, and create a special <code>username/username</code> repo with a <code>README.md</code> for a custom profile bio.</li>
+  <li><strong>GitHub Marketplace:</strong> Central hub for discovering and installing third-party apps, integrations, and reusable GitHub Actions.</li>
+</ul>
+        `
+      },
+      {
+        heading: "4. InnerSource & Collaboration Workflows",
+        content: `
+<ul class="theory-list">
+  <li><strong>InnerSource:</strong> Applies open-source principles (open PRs, transparent issues, cross-team contributions) privately inside an organization.</li>
+  <li><strong>Fork vs. Template Repository:</strong> Use a <strong>Fork</strong> to propose changes back to an upstream project via Pull Request; use a <strong>Template Repository</strong> to scaffold a brand-new independent repo with a single clean initial commit.</li>
+</ul>
+        `
+      }
+    ]
   }
 ];
