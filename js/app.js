@@ -1,9 +1,9 @@
 // GitHub Foundations Exam Simulator & Practice Bank - Application Logic
-import { QUESTION_BANK, DOMAINS } from './questions.js';
-import { GIT_COMMANDS, GITHUB_CLI_COMMANDS, REPOSITORY_FILES } from './studyData.js';
-import { THEORY_MODULES } from './theoryData.js';
-import { VirtualTerminal } from './terminalEngine.js';
-import { LAB_LESSONS } from './labLessons.js';
+import { QUESTION_BANK, DOMAINS } from './questions.js?v=2.6.0';
+import { GIT_COMMANDS, GITHUB_CLI_COMMANDS, REPOSITORY_FILES } from './studyData.js?v=2.6.0';
+import { THEORY_MODULES } from './theoryData.js?v=2.6.0';
+import { VirtualTerminal } from './terminalEngine.js?v=2.6.0';
+import { LAB_LESSONS } from './labLessons.js?v=2.6.0';
 
 // Application State
 const state = {
