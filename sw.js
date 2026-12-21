@@ -1,10 +1,10 @@
-const CACHE_NAME = 'gh900-prep-v2.7.0';
+const CACHE_NAME = 'gh900-prep-v2.8.0';
 const CORE_ASSETS = [
   './',
   './index.html',
   './manifest.json',
   './assets/logo.jpg',
-  './css/style.css?v=2.7.0',
+  './css/style.css?v=2.8.0',
   './js/app.js?v=2.7.0',
   './js/questions.js?v=2.7.0',
   './js/theoryData.js?v=2.7.0',
