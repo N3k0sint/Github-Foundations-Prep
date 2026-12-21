@@ -494,22 +494,26 @@ function setupEventListeners() {
 
   // Quiz Navigation
   elements.btnPrevQuestion.addEventListener('click', () => {
+    state.multiSelectWarning = null;
     if (state.currentIndex > 0) {
       goToQuestion(state.currentIndex - 1);
     }
   });
 
   elements.btnNextQuestion.addEventListener('click', () => {
+    if (!canProceedFromCurrentQuestion()) return;
     if (state.currentIndex < state.activeQuestions.length - 1) {
       goToQuestion(state.currentIndex + 1);
     }
   });
 
   elements.btnSubmitExam.addEventListener('click', () => {
+    if (!canProceedFromCurrentQuestion()) return;
     submitExamPrompt();
   });
 
   elements.btnClearSelection.addEventListener('click', () => {
+    state.multiSelectWarning = null;
     delete state.userAnswers[state.currentIndex];
     renderQuestion(state.currentIndex);
     updateNavigatorDrawer();
@@ -581,10 +585,11 @@ function handleKeyShortcuts(e) {
 
   // Navigation
   if (e.key === 'ArrowRight' || key === 'N') {
-    if (state.currentIndex < state.activeQuestions.length - 1) {
+    if (canProceedFromCurrentQuestion() && state.currentIndex < state.activeQuestions.length - 1) {
       goToQuestion(state.currentIndex + 1);
     }
   } else if (e.key === 'ArrowLeft' || key === 'P') {
+    state.multiSelectWarning = null;
     if (state.currentIndex > 0) {
       goToQuestion(state.currentIndex - 1);
     }
@@ -606,13 +611,14 @@ function handleModeSelect(mode) {
 
   switch (mode) {
     case 'official-exam': {
-      // Real GH-900 format: 50 questions, 60 minutes, NO True/False, includes Dropdown, Match & Multi-Select
+      // Real GH-900 format: 50 questions, 60 minutes, NO True/False, balanced interactive frequency (4-6 Dropdown/Match)
       state.instantFeedback = false;
       state.timerEnabled = true;
       state.timerRemainingSeconds = 60 * 60;
       const nonBool = QUESTION_BANK.filter(q => q.type !== 'boolean');
-      const interactive = shuffleArray(nonBool.filter(q => q.type === 'dropdown' || q.type === 'match')).slice(0, 6);
-      const multi = shuffleArray(nonBool.filter(q => q.type === 'multiple')).slice(0, 8);
+      const interactiveCount = 4 + Math.floor(Math.random() * 3); // 4 to 6 interactive questions per 50-Q exam
+      const interactive = shuffleArray(nonBool.filter(q => q.type === 'dropdown' || q.type === 'match')).slice(0, interactiveCount);
+      const multi = shuffleArray(nonBool.filter(q => q.type === 'multiple')).slice(0, 6);
       const chosenIds = new Set([...interactive, ...multi].map(q => q.id));
       const singles = shuffleArray(nonBool.filter(q => !chosenIds.has(q.id))).slice(0, 50 - chosenIds.size);
       questions = shuffleArray([...interactive, ...multi, ...singles]);
@@ -748,7 +754,24 @@ function toggleTimerPause() {
 }
 
 // Question Rendering & Navigation
+function canProceedFromCurrentQuestion() {
+  const q = state.activeQuestions[state.currentIndex];
+  if (q && q.type === 'multiple') {
+    const reqCount = q.sessionCorrectAnswer.length;
+    const ans = state.userAnswers[state.currentIndex] || [];
+    if (ans.length > 0 && ans.length < reqCount) {
+      const remaining = reqCount - ans.length;
+      state.multiSelectWarning = `Please select exactly ${reqCount} answers (${remaining} more needed), or click "Clear Selection" to skip for now.`;
+      renderQuestion(state.currentIndex);
+      return false;
+    }
+  }
+  state.multiSelectWarning = null;
+  return true;
+}
+
 function goToQuestion(index) {
+  state.multiSelectWarning = null;
   state.currentIndex = index;
   renderQuestion(index);
   updateProgressBar();
@@ -960,6 +983,22 @@ function renderQuestion(index) {
     const ansArr = Array.isArray(currentAnswer) ? currentAnswer : [];
     const alphabet = ['A', 'B', 'C', 'D', 'E'];
 
+    if (q.type === 'multiple') {
+      const reqCount = q.sessionCorrectAnswer.length;
+      const banner = document.createElement('div');
+      if (state.multiSelectWarning) {
+        banner.className = 'multi-select-banner warning';
+        banner.textContent = `⚠️ ${state.multiSelectWarning}`;
+      } else if (ansArr.length === reqCount) {
+        banner.className = 'multi-select-banner complete';
+        banner.textContent = `✅ ${ansArr.length} of ${reqCount} answers selected.`;
+      } else {
+        banner.className = 'multi-select-banner info';
+        banner.textContent = `📌 Select exactly ${reqCount} answers (${ansArr.length} of ${reqCount} selected).`;
+      }
+      elements.optionsContainer.appendChild(banner);
+    }
+
     q.sessionOptions.forEach((optionText, optIdx) => {
       const isSelected = ansArr.includes(optIdx);
       const optionDiv = document.createElement('div');
@@ -1017,11 +1056,18 @@ function handleOptionSelect(optIndex) {
   let current = state.userAnswers[state.currentIndex] ? [...state.userAnswers[state.currentIndex]] : [];
 
   if (q.type === 'multiple') {
-    // Multi-select toggle
+    const reqCount = q.sessionCorrectAnswer.length;
+    // Multi-select toggle with exact count cap
     if (current.includes(optIndex)) {
       current = current.filter(i => i !== optIndex);
+      state.multiSelectWarning = null;
+    } else if (current.length >= reqCount) {
+      state.multiSelectWarning = `You can only select ${reqCount} answers. Deselect one option first to change your choice.`;
+      renderQuestion(state.currentIndex);
+      return;
     } else {
       current.push(optIndex);
+      state.multiSelectWarning = null;
     }
   } else {
     // Single-choice or Boolean: replace
