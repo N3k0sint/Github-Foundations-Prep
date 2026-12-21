@@ -3809,3 +3809,23 @@ body.light-theme .lab-solution-box pre code {
   border-color: var(--accent-amber);
   color: var(--accent-amber-bright, #e3b341);
 }
+
+/* Custom Platform Brand Logo */
+.brand-logo-img {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  border: 1.5px solid rgba(88, 166, 255, 0.5);
+  box-shadow: 0 0 12px rgba(88, 166, 255, 0.25);
+}
+
+.footer-logo-img {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  border: 1px solid var(--border-highlight);
+}

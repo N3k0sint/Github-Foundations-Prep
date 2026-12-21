@@ -3,6 +3,7 @@ const CORE_ASSETS = [
   './',
   './index.html',
   './manifest.json',
+  './assets/logo.jpg',
   './css/style.css?v=2.7.0',
   './js/app.js?v=2.7.0',
   './js/questions.js?v=2.7.0',
