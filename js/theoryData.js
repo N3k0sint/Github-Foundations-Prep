@@ -291,6 +291,8 @@ const tokenTimeout = 3600;
   <li><strong>Roadmap View:</strong> Gantt-style timeline visualization based on start and target dates.</li>
   <li><strong>Custom Fields:</strong> <strong>Single select</strong> (ideal for Priority groupings like High/Medium/Low), <strong>Iteration</strong> (sequential phases/sprints), text, number, and date fields.</li>
   <li><strong>Built-in Automation:</strong> The easiest way to automate a Project (e.g., auto-adding issues or moving items to "Done" when closed) without writing code.</li>
+  <li><strong>Draft Issues &amp; Insights:</strong> Capture rough ideas as <strong>Draft issues</strong> (project-only) and convert them into real repository issues when ready to assign or link PRs. Use <strong>Insights charts</strong> to track burn-up and status trends.</li>
+  <li><strong>Archive vs. Delete &amp; Milestones:</strong> <strong>Archiving</strong> hides completed items from active views while preserving metadata (restorable); <strong>Deleting</strong> removes the item from the project without deleting the underlying repo issue. Unlike <strong>Milestones</strong> (single-repository progress bars), <strong>Projects</strong> span multiple repositories.</li>
   <li><strong>Danger Zone:</strong> Settings section (styled in red) for changing a Project's visibility, closing, or deleting it.</li>
 </ul>
         `
@@ -336,8 +338,8 @@ const tokenTimeout = 3600;
   </thead>
   <tbody>
     <tr>
-      <td><strong>Two-Factor Authentication (2FA)</strong></td>
-      <td>Requires password + second factor (TOTP app, SMS, hardware FIDO2 key). Organizations can mandate 2FA for all members; non-compliant users are removed.</td>
+      <td><strong>Two-Factor Authentication (2FA) &amp; Passkeys</strong></td>
+      <td>2FA requires password + second factor (TOTP app, SMS, hardware FIDO2 key); organizations can mandate 2FA. <strong>Passkeys</strong> provide phishing-resistant, passwordless WebAuthn/FIDO2 sign-in satisfying both factors in one step.</td>
     </tr>
     <tr>
       <td><strong>SAML Single Sign-On (SSO)</strong></td>
@@ -404,6 +406,7 @@ const tokenTimeout = 3600;
   <li><strong>Require status checks to pass:</strong> CI workflows, unit tests, and security scans must succeed before merging.</li>
   <li><strong>Require signed commits:</strong> Blocks pushes unless commits have verified cryptographic signatures (GPG, SSH, or S/MIME).</li>
   <li><strong>Do not allow bypassing (Include administrators):</strong> Forces rules on repository owners and admins too.</li>
+  <li><strong>Repository Rulesets vs. Classic Branch Protection:</strong> <strong>Rulesets</strong> support layering multiple rules across branches and tags, enforcing policies organization-wide, and testing impact safely via <strong>Evaluate mode</strong> before enforcement.</li>
 </ul>
         `
       },
@@ -486,6 +489,7 @@ const tokenTimeout = 3600;
   <li><strong>Encrypted Secrets:</strong> Encrypted key-value pairs stored at Organization, Repository, or Environment level. Injected into workflows via <code>\${{ secrets.MY_SECRET }}</code>. Secret values are masked in build logs.</li>
   <li><strong>Environments:</strong> Deployment targets (e.g. <code>production</code>, <code>staging</code>) that support <em>deployment protection rules</em> (required manual approvers, wait timers) and environment-specific secrets.</li>
   <li><strong>Artifacts:</strong> Persistent files (compiled binaries, test reports, code coverage logs) uploaded via <code>actions/upload-artifact</code> and shared or downloaded after the run finishes.</li>
+  <li><strong>Workflow Security Hardening:</strong> Apply least-privilege <code>permissions:</code> to the automatic <code>GITHUB_TOKEN</code>, and pin third-party actions to immutable full-length commit SHAs instead of mutable tags.</li>
 </ul>
         `
       }
@@ -507,6 +511,7 @@ const tokenTimeout = 3600;
   <li><strong>Codespace Prebuilds:</strong> Pre-builds containers, compiles assets, and caches package dependencies so developers launch complex workspaces in seconds instead of waiting minutes for container construction.</li>
   <li><strong>Workspace Directory &amp; Limits:</strong> Cloned repositories are stored in the persistent <code>/workspaces</code> directory. You can create an <strong>unlimited</strong> number of Codespaces per repository or branch (subject to storage/policy).</li>
   <li><strong>Lifecycle, Connectivity &amp; Billing:</strong> A Codespace's lifecycle is manual (created by the user until deleted). Because it runs remotely, losing internet connectivity suspends edit access until reconnected (saved work remains safe). Compute billing stops when idle (default 30 min) and stopped codespaces auto-delete after 30 days by default.</li>
+  <li><strong><code>github.dev</code> Web Editor vs. Codespaces:</strong> Press <code>.</code> on any GitHub repository (or change <code>.com</code> to <code>.dev</code>) to open <strong><code>github.dev</code></strong> — a free, instant browser-only VS Code editor with <em>no</em> compute container, terminal, or debugger. Upgrade to <strong>Codespaces</strong> whenever you need a terminal, runtimes, or build/test execution.</li>
 </ul>
         `
       },

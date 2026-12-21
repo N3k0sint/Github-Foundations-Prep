@@ -3567,3 +3567,185 @@ body.light-theme .lab-solution-box pre code {
   background: transparent;
   border: none;
 }
+
+/* =========================================
+   INTERACTIVE DROPDOWN & DRAG-DROP QUESTIONS
+   ========================================= */
+.dropdown-sentence-box {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1.35rem 1.5rem;
+  font-size: 1rem;
+  line-height: 2.1;
+  color: var(--text-primary);
+}
+
+.inline-dropdown {
+  display: inline-block;
+  margin: 0 0.3rem;
+  padding: 0.3rem 0.65rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  font-family: inherit;
+  color: var(--text-primary);
+  background: var(--bg-tertiary);
+  border: 1.5px solid var(--accent-blue);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  max-width: 100%;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.inline-dropdown:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(47, 129, 247, 0.25);
+}
+
+.inline-dropdown.is-correct {
+  border-color: var(--accent-green);
+  background: rgba(46, 160, 67, 0.14);
+}
+
+.inline-dropdown.is-incorrect {
+  border-color: var(--accent-red);
+  background: rgba(248, 81, 73, 0.14);
+}
+
+/* Drag-and-Drop / Matching */
+.match-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.match-pool {
+  background: var(--bg-secondary);
+  border: 1px dashed var(--border-highlight);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.15rem;
+}
+
+.match-pool-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 0.65rem;
+}
+
+.match-chips-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.match-chip {
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-highlight);
+  border-radius: var(--radius-sm);
+  padding: 0.45rem 0.75rem;
+  font-size: 0.84rem;
+  color: var(--text-primary);
+  cursor: grab;
+  user-select: none;
+  transition: transform 0.15s ease, opacity 0.15s ease, border-color 0.15s ease;
+}
+
+.match-chip:hover {
+  border-color: var(--accent-blue);
+}
+
+.match-chip.dragging {
+  opacity: 0.5;
+  cursor: grabbing;
+}
+
+.match-chip.used {
+  opacity: 0.55;
+  border-style: dashed;
+}
+
+.match-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.match-row {
+  display: grid;
+  grid-template-columns: minmax(140px, 1fr) minmax(200px, 1.5fr);
+  gap: 0.85rem;
+  align-items: center;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 0.8rem 1rem;
+}
+
+.match-prompt {
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--text-primary);
+}
+
+.match-dropzone {
+  border: 1.5px dashed var(--border-highlight);
+  border-radius: var(--radius-sm);
+  padding: 0.2rem;
+  background: var(--bg-primary);
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.match-dropzone.filled {
+  border-style: solid;
+  border-color: var(--accent-blue);
+}
+
+.match-dropzone.drag-over {
+  border-color: var(--accent-cyan);
+  background: rgba(57, 197, 207, 0.1);
+}
+
+.match-dropzone.is-correct {
+  border-color: var(--accent-green);
+  background: rgba(46, 160, 67, 0.12);
+}
+
+.match-dropzone.is-incorrect {
+  border-color: var(--accent-red);
+  background: rgba(248, 81, 73, 0.12);
+}
+
+.match-select {
+  width: 100%;
+  padding: 0.5rem 0.65rem;
+  font-size: 0.86rem;
+  font-family: inherit;
+  color: var(--text-primary);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.match-select:focus {
+  outline: none;
+}
+
+.match-select option,
+.inline-dropdown option {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+}
+
+@media (max-width: 640px) {
+  .dropdown-sentence-box {
+    padding: 1rem;
+    font-size: 0.92rem;
+    line-height: 2;
+  }
+
+  .match-row {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+}

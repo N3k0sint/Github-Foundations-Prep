@@ -837,9 +837,9 @@ export const QUESTION_BANK = [
     question: "What is GitHub Copilot?",
     options: [
       "An AI-powered pair programmer that provides real-time code completions, explanations, and conversational assistance within compatible IDEs and on GitHub.com",
-      "A hardware flight simulator joystick distributed to GitHub employees",
-      "A project management tool that automatically assigns issues to developers based on seniority",
-      "A backup server tool for migrating Git repos to Azure"
+      "A static code analysis engine that scans repositories for security vulnerabilities using semantic queries",
+      "An automated project management workflow that assigns issues and pull requests to team members",
+      "A cloud-hosted container runtime used to build and preview branches in the browser"
     ],
     correctAnswer: [0],
     explanation: "GitHub Copilot is an AI coding assistant powered by advanced language models that assists developers by auto-completing code, generating unit tests, chatting, and explaining complex logic.",
@@ -991,9 +991,9 @@ export const QUESTION_BANK = [
     question: "What is the primary role of a Pull Request in GitHub Flow?",
     options: [
       "To notify maintainers that a branch is ready for code review, feedback, automated testing, and eventual merging into the target branch",
-      "To immediately shut down a developer's access to the codebase",
-      "To convert an open-source project into a paid subscription",
-      "To pull code from another developer's local hard drive directly over Bluetooth"
+      "To automatically deploy code directly to production without requiring reviews or status checks",
+      "To synchronize local tags and remote tracking branches without creating commits",
+      "To transfer repository ownership from a personal account to an organization"
     ],
     correctAnswer: [0],
     explanation: "A Pull Request lets you propose changes, request peer reviews, run automated CI checks, discuss implementation details, and cleanly merge code once approved.",
@@ -1410,10 +1410,10 @@ export const QUESTION_BANK = [
     type: "single",
     question: "What is an Environment in GitHub Actions?",
     options: [
-      "A target (like `production` or `staging`) with protection rules (required reviewers, wait timers) and environment-specific secrets for safe deployment workflows",
-      "The physical temperature of the GitHub server room",
-      "A list of external URLs saved in user bookmarks",
-      "A theme setting for the GitHub dark mode UI"
+      "A deployment target (like `production` or `staging`) with protection rules (required reviewers, wait timers) and environment-specific secrets",
+      "A virtual machine image label such as `ubuntu-latest` or `windows-latest` specified in `runs-on:`",
+      "A collection of reusable custom actions published under an organization's private registry",
+      "A configuration file inside `.devcontainer/` that defines installed VS Code extensions"
     ],
     correctAnswer: [0],
     explanation: "Environments allow you to configure deployment gates (such as requiring approval from designated people before deploying to `production`) and store environment-scoped secrets.",
@@ -1546,9 +1546,9 @@ export const QUESTION_BANK = [
     question: "What is a GitHub Project 'Field'?",
     options: [
       "A customizable column or attribute (such as Status, Priority, Iteration, Story Points, or Due Date) used to track metadata on project items",
-      "A designated sports area at GitHub headquarters",
-      "A single line of code inside a Git commit",
-      "The input box where you enter credit card billing information"
+      "A repository-level label that automatically triggers GitHub Actions workflows when applied",
+      "A branch protection rule that enforces naming conventions across all organization repositories",
+      "A Markdown section inside an Issue Template that collects reproduction steps"
     ],
     correctAnswer: [0],
     explanation: "In GitHub Projects, custom fields allow teams to assign custom metadata (like Priority, Estimate, Iteration, Single Select, Date) to issues and PRs.",
@@ -2375,6 +2375,298 @@ export const QUESTION_BANK = [
     ],
     correctAnswer: [0],
     explanation: "Use a **Fork** when contributing changes back to an upstream project via Pull Requests. Use a **Template Repository** when scaffolding a new, independent project with a clean commit history.",
+    source: "Microsoft Learn GH-900 & GitHub Docs"
+  },
+
+  // ==========================================
+  // EXAM-GRADE INTERACTIVE & SCENARIO QUESTIONS (IDs 167-184)
+  // Dropdown, Drag-and-Drop Match, Partial-Credit Multi-Select & Hard Scenarios
+  // ==========================================
+  {
+    id: 167,
+    domain: DOMAINS.DOMAIN_3,
+    type: "dropdown",
+    question: "Complete the statement about planning and automating work in GitHub Projects:",
+    sentenceParts: [
+      "To automatically move an item's status to 'Done' when an issue closes without writing custom YAML, configure ",
+      ". To group issues into repeating two-week sprint cycles, add an ",
+      " field, and to brainstorm quick ideas before creating a real repository issue, add a ",
+      "."
+    ],
+    blanks: [
+      { options: ["Built-in Automation", "GitHub Packages", "CODEOWNERS", "Branch Rulesets"], correct: 0 },
+      { options: ["Single select", "Iteration", "Text", "Milestone"], correct: 1 },
+      { options: ["Draft issue", "Pull request template", "GitHub Gist", "Release tag"], correct: 0 }
+    ],
+    explanation: "GitHub Projects uses Built-in Automation for no-code status workflows, Iteration fields for time-boxed sprints/phases, and Draft issues for quick planning items that can later be converted into real repository issues.",
+    source: "Microsoft Learn GH-900 & GitHub Docs"
+  },
+  {
+    id: 168,
+    domain: DOMAINS.DOMAIN_4,
+    type: "dropdown",
+    question: "Complete the statement about securing GitHub accounts and repository access:",
+    sentenceParts: [
+      "To enforce least-privilege API access scoped to a single repository with a mandatory expiration date, use a ",
+      ". To provide phishing-resistant, passwordless authentication on GitHub, configure ",
+      ", and to prevent developers from pushing commits containing leaked API keys before they reach GitHub, enable ",
+      "."
+    ],
+    blanks: [
+      { options: ["Fine-grained Personal Access Token", "Classic Personal Access Token", "SSH public key", "OAuth App client secret"], correct: 0 },
+      { options: ["Passkeys", "SMS-only recovery", "Deploy keys", "Webhook secrets"], correct: 0 },
+      { options: ["Secret Scanning push protection", "Dependabot version updates", "Git LFS", "Issue templates"], correct: 0 }
+    ],
+    explanation: "Fine-grained PATs restrict access to specific repositories and granular permissions; Passkeys offer phishing-resistant authentication; and Secret Scanning push protection blocks commits containing detected secrets at `git push` time.",
+    source: "Microsoft Learn GH-900 & GitHub Docs"
+  },
+  {
+    id: 169,
+    domain: DOMAINS.DOMAIN_5,
+    type: "dropdown",
+    question: "Complete the statement about GitHub Actions workflow configuration:",
+    sentenceParts: [
+      "Workflow YAML files must be stored in ",
+      ". By default, jobs inside a workflow run in parallel unless you chain them sequentially using the ",
+      " keyword, and you can enable a manual 'Run workflow' button in the GitHub UI with ",
+      "."
+    ],
+    blanks: [
+      { options: [".github/workflows/", ".github/actions/", ".devcontainer/", "workflows/"], correct: 0 },
+      { options: ["needs:", "runs-on:", "uses:", "strategy:"], correct: 0 },
+      { options: ["on: workflow_dispatch", "on: repository_dispatch", "on: schedule", "on: push"], correct: 0 }
+    ],
+    explanation: "GitHub Actions workflows live in `.github/workflows/`. Jobs execute in parallel unless ordered via `needs:`, and `on: workflow_dispatch` enables manual runs from the Actions tab or GitHub CLI.",
+    source: "Microsoft Learn GH-900 & GitHub Docs"
+  },
+  {
+    id: 170,
+    domain: DOMAINS.DOMAIN_6,
+    type: "dropdown",
+    question: "Complete the statement comparing cloud editing tools on GitHub:",
+    sentenceParts: [
+      "For quick, lightweight file edits directly in the browser without a compute container or integrated terminal, press '.' to open ",
+      ". When you need a full Docker container with a terminal, debugger, and runtimes, launch ",
+      ", whose tools and VS Code extensions are defined in ",
+      "."
+    ],
+    blanks: [
+      { options: ["github.dev", "GitHub Codespaces", "GitHub Desktop", "GitHub CLI"], correct: 0 },
+      { options: ["GitHub Codespaces", "github.dev", "GitHub Pages", "GitHub Gist"], correct: 0 },
+      { options: [".devcontainer/devcontainer.json", ".github/workflows/ci.yml", ".github/FUNDING.yml", "CODEOWNERS"], correct: 0 }
+    ],
+    explanation: "`github.dev` is a free, instant browser-based VS Code editor with no backend compute or terminal. GitHub Codespaces spins up a full cloud Docker container configured via `.devcontainer/devcontainer.json`.",
+    source: "Microsoft Learn GH-900 & GitHub Docs"
+  },
+  {
+    id: 171,
+    domain: DOMAINS.DOMAIN_4,
+    type: "match",
+    question: "Match each GitHub repository permission role to its primary level of access:",
+    pairs: [
+      { prompt: "Read", match: "Clone and view code, open issues/discussions, without push access" },
+      { prompt: "Triage", match: "Manage, label, and close issues and pull requests without write access to code" },
+      { prompt: "Write", match: "Actively push commits to branches and merge pull requests" },
+      { prompt: "Maintain", match: "Manage repository settings without access to sensitive or destructive actions" }
+    ],
+    explanation: "GitHub repository roles follow least privilege: Read (view/clone), Triage (manage issues/PRs without code push), Write (push code), Maintain (manage repo settings safely), and Admin (full control including deletion).",
+    source: "Microsoft Learn GH-900 & GitHub Docs"
+  },
+  {
+    id: 172,
+    domain: DOMAINS.DOMAIN_2,
+    type: "match",
+    question: "Match each repository governance file to its exact function on GitHub:",
+    pairs: [
+      { prompt: "CODEOWNERS", match: "Automatically requests specific users or teams to review PRs touching defined paths" },
+      { prompt: "SECURITY.md", match: "Explains how to privately and responsibly report security vulnerabilities" },
+      { prompt: "CONTRIBUTING.md", match: "Provides guidelines for submitting bug reports, coding standards, and pull requests" },
+      { prompt: "CODE_OF_CONDUCT.md", match: "Sets community behavior standards to keep the project welcoming and inclusive" }
+    ],
+    explanation: "Community health and governance files live in the root, `.github/`, or `docs/` directory and automate reviewer assignment, security reporting, contributor onboarding, and community standards.",
+    source: "Microsoft Learn GH-900 & GitHub Docs"
+  },
+  {
+    id: 173,
+    domain: DOMAINS.DOMAIN_3,
+    type: "match",
+    question: "Match each GitHub Projects feature to its primary planning use case:",
+    pairs: [
+      { prompt: "Table View", match: "Spreadsheet-style layout for sorting, filtering, and editing custom metadata fields" },
+      { prompt: "Board View", match: "Kanban-style columns grouped by status, assignee, or priority" },
+      { prompt: "Roadmap View", match: "Timeline visualization scheduling items across start dates, target dates, or iterations" },
+      { prompt: "Single select Field", match: "Custom dropdown options such as Priority (High, Medium, Low)" }
+    ],
+    explanation: "GitHub Projects supports three core views (Table, Board, Roadmap) powered by customizable fields like Single select and Iteration.",
+    source: "Microsoft Learn GH-900 & GitHub Docs"
+  },
+  {
+    id: 174,
+    domain: DOMAINS.DOMAIN_4,
+    type: "match",
+    question: "Match each GitHub Advanced Security (GHAS) capability to what it protects against:",
+    pairs: [
+      { prompt: "Dependabot Alerts", match: "Notifies maintainers when dependencies match known CVEs in the Advisory Database" },
+      { prompt: "Secret Scanning", match: "Detects accidentally committed API tokens, credentials, and private keys" },
+      { prompt: "CodeQL Code Scanning", match: "Performs semantic static analysis (SAST) to find code flaws like SQL injection" },
+      { prompt: "Dependency Graph / SBOM", match: "Maps direct and transitive packages and exports SPDX supply chain inventories" }
+    ],
+    explanation: "GitHub secures the software supply chain through Dependabot (vulnerable packages), Secret Scanning (leaked credentials), CodeQL (static code vulnerabilities), and the Dependency Graph / SPDX SBOM.",
+    source: "Microsoft Learn GH-900 & GitHub Docs"
+  },
+  {
+    id: 175,
+    domain: DOMAINS.DOMAIN_3,
+    type: "multiple",
+    partialCredit: true,
+    question: "Which THREE capabilities are supported by modern GitHub Projects? (Select THREE — 1 point each)",
+    options: [
+      "Tracking issues and pull requests across multiple repositories within an organization",
+      "Creating Draft issues directly in the project and converting them into repository issues later",
+      "Generating Insights charts to visualize burn-up, status distribution, and historical trends",
+      "Automatically compiling and deploying Docker containers to Azure Kubernetes Service without GitHub Actions"
+    ],
+    correctAnswer: [0, 1, 2],
+    explanation: "GitHub Projects works across multiple repositories, supports Draft issues that can be converted to real issues, and includes built-in Insights charts. CI/CD deployment is handled by GitHub Actions, not Projects.",
+    source: "Microsoft Learn GH-900 & GitHub Docs"
+  },
+  {
+    id: 176,
+    domain: DOMAINS.DOMAIN_6,
+    type: "multiple",
+    partialCredit: true,
+    question: "Which TWO statements accurately distinguish the `github.dev` web editor from GitHub Codespaces? (Select TWO — 1 point each)",
+    options: [
+      "`github.dev` runs entirely in the browser with no dedicated backend compute container or integrated terminal",
+      "GitHub Codespaces provides a full cloud-hosted container where you can run build commands, tests, and debuggers",
+      "`github.dev` requires a paid GitHub Enterprise Cloud license to open public repositories",
+      "GitHub Codespaces cannot connect to local Visual Studio Code"
+    ],
+    correctAnswer: [0, 1],
+    explanation: "`github.dev` is free and instant in the browser for lightweight editing (no terminal/runtime), whereas Codespaces runs a full Docker container in the cloud that can be accessed from the browser or local VS Code.",
+    source: "Microsoft Learn GH-900 & GitHub Docs"
+  },
+  {
+    id: 177,
+    domain: DOMAINS.DOMAIN_4,
+    type: "multiple",
+    partialCredit: true,
+    question: "An enterprise wants strict identity lifecycle control so that employees cannot create public repositories and are automatically deprovisioned when they leave the company. Which TWO technologies work together to enforce this? (Select TWO — 1 point each)",
+    options: [
+      "Enterprise Managed Users (EMU)",
+      "SCIM provisioning integrated with SAML/OIDC Identity Provider (IdP)",
+      "Classic Personal Access Tokens with repo scope",
+      "Public repository Topics and GitHub Sponsors"
+    ],
+    correctAnswer: [0, 1],
+    explanation: "Enterprise Managed Users (EMU) restricts accounts to the enterprise (blocking public repos and external collaboration), while SCIM + SAML/OIDC automates user provisioning and offboarding from the IdP.",
+    source: "Microsoft Learn GH-900 & GitHub Docs"
+  },
+  {
+    id: 178,
+    domain: DOMAINS.DOMAIN_5,
+    type: "multiple",
+    partialCredit: true,
+    question: "Which TWO practices improve the security of GitHub Actions workflows? (Select TWO — 1 point each)",
+    options: [
+      "Restricting the default `GITHUB_TOKEN` to minimum required scopes using the `permissions:` key",
+      "Pinning third-party actions to a specific full-length commit SHA rather than a mutable tag",
+      "Running self-hosted runners on public repositories so community forks execute faster",
+      "Storing production API keys directly in `.github/workflows/deploy.yml` for version tracking"
+    ],
+    correctAnswer: [0, 1],
+    explanation: "Applying least-privilege `permissions:` to `GITHUB_TOKEN` and pinning third-party actions to immutable commit SHAs harden Actions security. Self-hosted runners should never be used on public repos, and secrets must never be hardcoded.",
+    source: "GitHub Docs (Security Hardening for Actions)"
+  },
+  {
+    id: 179,
+    domain: DOMAINS.DOMAIN_3,
+    type: "multiple",
+    partialCredit: true,
+    question: "Which TWO statements accurately compare GitHub Milestones and GitHub Projects? (Select TWO — 1 point each)",
+    options: [
+      "Milestones are scoped to a single repository and display a completion percentage bar based on closed vs. open issues",
+      "GitHub Projects can aggregate and organize issues and pull requests across multiple repositories",
+      "Milestones support Kanban boards, Roadmap timelines, and custom Single select fields",
+      "GitHub Projects can only track issues from one repository at a time"
+    ],
+    correctAnswer: [0, 1],
+    explanation: "Milestones belong to a single repository and track progress toward a release/date with a completion percentage. GitHub Projects spans multiple repositories and provides Table, Board, Roadmap views and custom fields.",
+    source: "Microsoft Learn GH-900 & GitHub Docs"
+  },
+  {
+    id: 180,
+    domain: DOMAINS.DOMAIN_3,
+    type: "single",
+    question: "A product manager adds a Draft issue inside a GitHub Project to capture a rough feature idea. When the engineering team is ready to assign developers and link pull requests to it, what should they do?",
+    options: [
+      "Convert the Draft issue into a repository issue directly from the project item menu",
+      "Delete the Draft issue and push a new commit to the `main` branch containing the idea",
+      "Move the Draft issue into the repository's `.github/ISSUE_TEMPLATE/` folder",
+      "Change the Project's visibility to Public so pull requests can automatically link to Draft issues"
+    ],
+    correctAnswer: [0],
+    explanation: "Draft issues exist only inside the Project and cannot be linked to Pull Requests or assigned repository labels until converted into a real issue in a target repository via 'Convert to issue'.",
+    source: "GitHub Docs (GitHub Projects)"
+  },
+  {
+    id: 181,
+    domain: DOMAINS.DOMAIN_3,
+    type: "single",
+    question: "What is the difference between archiving an item and deleting an item in a GitHub Project?",
+    options: [
+      "Archiving hides the item from active project views while preserving its project metadata so it can be restored; deleting permanently removes the item from the project (without deleting the underlying repository issue).",
+      "Archiving permanently deletes the underlying repository issue and all its comments; deleting only hides it from Board view.",
+      "Archiving locks the entire repository as read-only; deleting closes all pull requests in the organization.",
+      "There is no difference; both actions permanently remove the issue from the repository and the project."
+    ],
+    correctAnswer: [0],
+    explanation: "Archiving an item keeps the project clutter-free while retaining its field values and allowing restoration. Deleting removes the item from the project permanently, though the underlying repository issue remains untouched.",
+    source: "GitHub Docs (Managing Items in Projects)"
+  },
+  {
+    id: 182,
+    domain: DOMAINS.DOMAIN_4,
+    type: "single",
+    question: "Why would an organization administrator choose GitHub Repository Rulesets over classic branch protection rules?",
+    options: [
+      "Rulesets allow layering multiple rules across branches or tags, enforcing policies organization-wide, and testing impact safely using Evaluate mode.",
+      "Rulesets automatically bypass all required pull request reviews for organization members with Write access.",
+      "Classic branch protection rules do not support requiring pull request reviews before merging.",
+      "Rulesets are the only way to enable `.gitignore` filtering on local developer machines."
+    ],
+    correctAnswer: [0],
+    explanation: "Repository Rulesets modernize branch protection by supporting layered/combinable rules, tag protection, organization-level targeting across many repositories, and an Evaluate mode to inspect rule impact before enforcement.",
+    source: "GitHub Docs (About Rulesets)"
+  },
+  {
+    id: 183,
+    domain: DOMAINS.DOMAIN_4,
+    type: "single",
+    question: "What is a key security advantage of enabling Passkeys on a GitHub account?",
+    options: [
+      "Passkeys provide phishing-resistant, cryptographic passwordless sign-in that satisfies both primary authentication and 2FA in a single step.",
+      "Passkeys automatically encrypt all source code files inside public repositories.",
+      "Passkeys replace the need for repository permission roles within an organization.",
+      "Passkeys allow users to push commits over unencrypted HTTP without authentication."
+    ],
+    correctAnswer: [0],
+    explanation: "Passkeys use WebAuthn/FIDO2 cryptographic credentials bound to the domain (`github.com`), preventing phishing attacks and streamlining secure sign-in without a traditional password + separate OTP code.",
+    source: "Microsoft Learn GH-900 & GitHub Docs"
+  },
+  {
+    id: 184,
+    domain: DOMAINS.DOMAIN_6,
+    type: "single",
+    question: "You are viewing a repository on GitHub.com and want to quickly edit a typo in a documentation file using a full VS Code-style browser interface without spinning up a billable cloud container. What is the fastest option?",
+    options: [
+      "Press the `.` (period) key on the repository page to launch the `github.dev` web-based editor.",
+      "Create a new 16-core GitHub Codespace and run `npm install` in the terminal.",
+      "Clone the repository locally, install Docker Desktop, and build a custom dev container.",
+      "Configure a GitHub Actions workflow with `workflow_dispatch` to rewrite the file."
+    ],
+    correctAnswer: [0],
+    explanation: "Pressing `.` on any GitHub repository (or replacing `github.com` with `github.dev` in the URL) opens the free, lightweight `github.dev` web editor in seconds with zero container startup time or compute charges.",
     source: "Microsoft Learn GH-900 & GitHub Docs"
   }
 ];

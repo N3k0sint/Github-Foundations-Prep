@@ -177,6 +177,27 @@ function formatTime(seconds) {
 
 // Prepare question with optional option shuffling
 function prepareQuestionSession(q, shuffleChoices = true) {
+  if (q.type === 'dropdown') {
+    const sessionBlanks = q.blanks.map(blank => {
+      if (!shuffleChoices) {
+        return { options: [...blank.options], correct: blank.correct };
+      }
+      const indexed = blank.options.map((text, idx) => ({ text, isCorrect: idx === blank.correct }));
+      const shuffled = shuffleArray(indexed);
+      return {
+        options: shuffled.map(o => o.text),
+        correct: shuffled.findIndex(o => o.isCorrect)
+      };
+    });
+    return { ...q, sessionBlanks, sessionOptions: [], sessionCorrectAnswer: [] };
+  }
+
+  if (q.type === 'match') {
+    const pool = q.pairs.map(p => p.match);
+    const sessionMatchPool = shuffleChoices ? shuffleArray(pool) : [...pool];
+    return { ...q, sessionMatchPool, sessionOptions: [], sessionCorrectAnswer: [] };
+  }
+
   if (!shuffleChoices || q.type === 'boolean') {
     // For boolean (True/False), maintain True then False
     return {
@@ -203,6 +224,73 @@ function prepareQuestionSession(q, shuffleChoices = true) {
     sessionOptions: shuffled.map(o => o.text),
     sessionCorrectAnswer: newCorrect
   };
+}
+
+// Helper: check if a question has been answered by the user
+function isQuestionAnswered(q, ans) {
+  if (!ans) return false;
+  if (q.type === 'dropdown') {
+    return Array.isArray(ans) && ans.some(v => v !== null && v !== undefined && v !== '');
+  }
+  if (q.type === 'match') {
+    return Array.isArray(ans) && ans.some(v => v !== null && v !== undefined && v !== '');
+  }
+  return Array.isArray(ans) && ans.length > 0;
+}
+
+// Helper: check if a question is completely filled out (for instant feedback)
+function isQuestionComplete(q, ans) {
+  if (!ans) return false;
+  if (q.type === 'dropdown') {
+    return Array.isArray(ans) && ans.length === q.sessionBlanks.length && ans.every(v => v !== null && v !== undefined && v !== '');
+  }
+  if (q.type === 'match') {
+    return Array.isArray(ans) && ans.length === q.pairs.length && ans.every(v => v !== null && v !== undefined && v !== '');
+  }
+  if (q.type === 'multiple') {
+    return Array.isArray(ans) && ans.length >= q.sessionCorrectAnswer.length;
+  }
+  return Array.isArray(ans) && ans.length > 0;
+}
+
+// Helper: score a single question (supports partial credit for multi-select, dropdown, and match)
+function gradeQuestion(q, userAns) {
+  if (q.type === 'dropdown') {
+    const maxPoints = q.sessionBlanks.length;
+    let earned = 0;
+    const ansArr = Array.isArray(userAns) ? userAns : [];
+    q.sessionBlanks.forEach((b, i) => {
+      if (ansArr[i] === b.correct) earned++;
+    });
+    return { earned, maxPoints, isCorrect: earned === maxPoints };
+  }
+
+  if (q.type === 'match') {
+    const maxPoints = q.pairs.length;
+    let earned = 0;
+    const ansArr = Array.isArray(userAns) ? userAns : [];
+    q.pairs.forEach((p, i) => {
+      if (ansArr[i] === p.match) earned++;
+    });
+    return { earned, maxPoints, isCorrect: earned === maxPoints };
+  }
+
+  const ansArr = Array.isArray(userAns) ? userAns : [];
+  if (q.type === 'multiple') {
+    const maxPoints = q.sessionCorrectAnswer.length;
+    const correctPicked = ansArr.filter(v => q.sessionCorrectAnswer.includes(v)).length;
+    const wrongPicked = ansArr.filter(v => !q.sessionCorrectAnswer.includes(v)).length;
+    const isExact = correctPicked === maxPoints && wrongPicked === 0;
+    if (q.partialCredit) {
+      const earned = Math.max(0, correctPicked - wrongPicked);
+      return { earned, maxPoints, isCorrect: isExact };
+    }
+    return { earned: isExact ? 1 : 0, maxPoints: 1, isCorrect: isExact };
+  }
+
+  const isExact = q.sessionCorrectAnswer.length === ansArr.length &&
+    q.sessionCorrectAnswer.every(val => ansArr.includes(val));
+  return { earned: isExact ? 1 : 0, maxPoints: 1, isCorrect: isExact };
 }
 
 // Setup & Initialization
@@ -477,13 +565,16 @@ function setupEventListeners() {
 function handleKeyShortcuts(e) {
   if (state.currentScreen !== 'screen-quiz') return;
 
-  // Options 1, 2, 3, 4 or A, B, C, D
+  // Options 1, 2, 3, 4 or A, B, C, D (only for single/multiple/boolean, ignore when typing in select)
+  if (e.target && (e.target.tagName === 'SELECT' || e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) {
+    return;
+  }
   const key = e.key.toUpperCase();
   const optionMap = { '1': 0, '2': 1, '3': 2, '4': 3, 'A': 0, 'B': 1, 'C': 2, 'D': 3 };
   if (key in optionMap) {
     const optIndex = optionMap[key];
     const q = state.activeQuestions[state.currentIndex];
-    if (q && optIndex < q.sessionOptions.length) {
+    if (q && q.type !== 'dropdown' && q.type !== 'match' && optIndex < q.sessionOptions.length) {
       handleOptionSelect(optIndex);
     }
   }
@@ -509,23 +600,30 @@ function handleModeSelect(mode) {
   state.userAnswers = {};
   state.flaggedQuestions.clear();
   state.elapsedSeconds = 0;
-  state.timerRemainingSeconds = 120 * 60; // 120 min default for exam
+  state.timerRemainingSeconds = 60 * 60; // 60 min default for real GH-900 exam
 
   let questions = [];
 
   switch (mode) {
-    case 'official-exam':
-      // 75 rotated questions across all domains
+    case 'official-exam': {
+      // Real GH-900 format: 50 questions, 60 minutes, NO True/False, includes Dropdown, Match & Multi-Select
       state.instantFeedback = false;
       state.timerEnabled = true;
-      questions = shuffleArray(QUESTION_BANK).slice(0, 75);
+      state.timerRemainingSeconds = 60 * 60;
+      const nonBool = QUESTION_BANK.filter(q => q.type !== 'boolean');
+      const interactive = shuffleArray(nonBool.filter(q => q.type === 'dropdown' || q.type === 'match')).slice(0, 6);
+      const multi = shuffleArray(nonBool.filter(q => q.type === 'multiple')).slice(0, 8);
+      const chosenIds = new Set([...interactive, ...multi].map(q => q.id));
+      const singles = shuffleArray(nonBool.filter(q => !chosenIds.has(q.id))).slice(0, 50 - chosenIds.size);
+      questions = shuffleArray([...interactive, ...multi, ...singles]);
       break;
+    }
 
     case 'standard-assessment':
       // 50 rotated questions (like MS Learn Practice Assessment)
       state.instantFeedback = elements.prefInstantFeedback.checked;
       state.timerEnabled = elements.prefTimerToggle.checked;
-      state.timerRemainingSeconds = 90 * 60;
+      state.timerRemainingSeconds = 60 * 60;
       questions = shuffleArray(QUESTION_BANK).slice(0, 50);
       break;
 
@@ -668,7 +766,14 @@ function renderQuestion(index) {
   
   // Type Badge
   if (q.type === 'multiple') {
-    elements.questionTypeBadge.textContent = 'Select all that apply';
+    const reqCount = q.sessionCorrectAnswer.length;
+    elements.questionTypeBadge.textContent = q.partialCredit
+      ? `Select ${reqCount} answers (${reqCount} pts — 1 pt each)`
+      : `Select ${reqCount} answers`;
+  } else if (q.type === 'dropdown') {
+    elements.questionTypeBadge.textContent = `Dropdown Fill-in (${q.sessionBlanks.length} pts)`;
+  } else if (q.type === 'match') {
+    elements.questionTypeBadge.textContent = `Drag & Drop / Match (${q.pairs.length} pts)`;
   } else if (q.type === 'boolean') {
     elements.questionTypeBadge.textContent = 'True or False';
   } else {
@@ -688,45 +793,206 @@ function renderQuestion(index) {
     elements.btnFlagQuestion.classList.remove('flagged');
   }
 
-  // Render Options
-  const currentAnswer = state.userAnswers[index] || [];
+  // Render Interactive Options by Type
+  const currentAnswer = state.userAnswers[index];
   elements.optionsContainer.innerHTML = '';
 
-  const alphabet = ['A', 'B', 'C', 'D', 'E'];
+  const complete = isQuestionComplete(q, currentAnswer);
 
-  q.sessionOptions.forEach((optionText, optIdx) => {
-    const isSelected = currentAnswer.includes(optIdx);
-    const optionDiv = document.createElement('div');
-    optionDiv.className = `option-item ${isSelected ? 'selected' : ''}`;
-    
-    // Check if Instant Feedback should show right now
-    if (state.instantFeedback && currentAnswer.length > 0) {
-      const isCorrectOption = q.sessionCorrectAnswer.includes(optIdx);
-      if (isCorrectOption) {
-        optionDiv.classList.add('is-correct');
-      } else if (isSelected && !isCorrectOption) {
-        optionDiv.classList.add('is-incorrect');
+  if (q.type === 'dropdown') {
+    const ansArr = Array.isArray(currentAnswer) ? currentAnswer : new Array(q.sessionBlanks.length).fill(null);
+    const box = document.createElement('div');
+    box.className = 'dropdown-sentence-box';
+
+    q.sentenceParts.forEach((part, partIdx) => {
+      box.appendChild(document.createTextNode(part));
+      if (partIdx < q.sessionBlanks.length) {
+        const blank = q.sessionBlanks[partIdx];
+        const select = document.createElement('select');
+        select.className = 'inline-dropdown';
+        select.setAttribute('aria-label', `Blank ${partIdx + 1}`);
+
+        const placeholder = document.createElement('option');
+        placeholder.value = '';
+        placeholder.textContent = '— Select —';
+        select.appendChild(placeholder);
+
+        blank.options.forEach((optText, optIdx) => {
+          const opt = document.createElement('option');
+          opt.value = String(optIdx);
+          opt.textContent = optText;
+          if (ansArr[partIdx] === optIdx) opt.selected = true;
+          select.appendChild(opt);
+        });
+
+        if (state.instantFeedback && complete) {
+          if (ansArr[partIdx] === blank.correct) {
+            select.classList.add('is-correct');
+          } else {
+            select.classList.add('is-incorrect');
+          }
+        }
+
+        select.addEventListener('change', (e) => {
+          const updated = Array.isArray(state.userAnswers[index])
+            ? [...state.userAnswers[index]]
+            : new Array(q.sessionBlanks.length).fill(null);
+          updated[partIdx] = e.target.value === '' ? null : Number(e.target.value);
+          state.userAnswers[index] = updated;
+          renderQuestion(index);
+          updateNavigatorDrawer();
+        });
+
+        box.appendChild(select);
       }
-    }
-
-    const indicatorLabel = q.type === 'boolean' 
-      ? (optionText === 'True' ? 'T' : 'F') 
-      : alphabet[optIdx] || (optIdx + 1);
-
-    optionDiv.innerHTML = `
-      <div class="option-indicator">${indicatorLabel}</div>
-      <div class="option-text">${escapeHtml(optionText)}</div>
-    `;
-
-    optionDiv.addEventListener('click', () => {
-      handleOptionSelect(optIdx);
     });
 
-    elements.optionsContainer.appendChild(optionDiv);
-  });
+    elements.optionsContainer.appendChild(box);
+  } else if (q.type === 'match') {
+    const ansArr = Array.isArray(currentAnswer) ? currentAnswer : new Array(q.pairs.length).fill(null);
+    const wrapper = document.createElement('div');
+    wrapper.className = 'match-container';
+
+    // Draggable Answer Bank (Desktop Drag & Drop + Click helper)
+    const poolSection = document.createElement('div');
+    poolSection.className = 'match-pool';
+    const poolLabel = document.createElement('div');
+    poolLabel.className = 'match-pool-label';
+    poolLabel.textContent = 'Drag an option below onto a target box (or use the dropdown on mobile):';
+    poolSection.appendChild(poolLabel);
+
+    const poolChips = document.createElement('div');
+    poolChips.className = 'match-chips-row';
+    q.sessionMatchPool.forEach((choiceText) => {
+      const chip = document.createElement('div');
+      chip.className = 'match-chip';
+      if (ansArr.includes(choiceText)) chip.classList.add('used');
+      chip.draggable = true;
+      chip.textContent = choiceText;
+      chip.addEventListener('dragstart', (e) => {
+        e.dataTransfer.setData('text/plain', choiceText);
+        chip.classList.add('dragging');
+      });
+      chip.addEventListener('dragend', () => chip.classList.remove('dragging'));
+      poolChips.appendChild(chip);
+    });
+    poolSection.appendChild(poolChips);
+    wrapper.appendChild(poolSection);
+
+    // Target Rows
+    const rowsContainer = document.createElement('div');
+    rowsContainer.className = 'match-rows';
+    q.pairs.forEach((pair, rowIdx) => {
+      const row = document.createElement('div');
+      row.className = 'match-row';
+
+      const promptEl = document.createElement('div');
+      promptEl.className = 'match-prompt';
+      promptEl.textContent = pair.prompt;
+
+      const dropZone = document.createElement('div');
+      dropZone.className = 'match-dropzone';
+      if (ansArr[rowIdx]) dropZone.classList.add('filled');
+
+      if (state.instantFeedback && complete) {
+        if (ansArr[rowIdx] === pair.match) {
+          dropZone.classList.add('is-correct');
+        } else {
+          dropZone.classList.add('is-incorrect');
+        }
+      }
+
+      dropZone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropZone.classList.add('drag-over');
+      });
+      dropZone.addEventListener('dragleave', () => dropZone.classList.remove('drag-over'));
+      dropZone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropZone.classList.remove('drag-over');
+        const droppedText = e.dataTransfer.getData('text/plain');
+        if (!droppedText) return;
+        const updated = Array.isArray(state.userAnswers[index])
+          ? [...state.userAnswers[index]]
+          : new Array(q.pairs.length).fill(null);
+        updated[rowIdx] = droppedText;
+        state.userAnswers[index] = updated;
+        renderQuestion(index);
+        updateNavigatorDrawer();
+      });
+
+      const select = document.createElement('select');
+      select.className = 'match-select';
+      select.setAttribute('aria-label', `Match for ${pair.prompt}`);
+      const placeholder = document.createElement('option');
+      placeholder.value = '';
+      placeholder.textContent = 'Drop here or select match...';
+      select.appendChild(placeholder);
+
+      q.sessionMatchPool.forEach((choiceText) => {
+        const opt = document.createElement('option');
+        opt.value = choiceText;
+        opt.textContent = choiceText;
+        if (ansArr[rowIdx] === choiceText) opt.selected = true;
+        select.appendChild(opt);
+      });
+
+      select.addEventListener('change', (e) => {
+        const updated = Array.isArray(state.userAnswers[index])
+          ? [...state.userAnswers[index]]
+          : new Array(q.pairs.length).fill(null);
+        updated[rowIdx] = e.target.value || null;
+        state.userAnswers[index] = updated;
+        renderQuestion(index);
+        updateNavigatorDrawer();
+      });
+
+      dropZone.appendChild(select);
+      row.appendChild(promptEl);
+      row.appendChild(dropZone);
+      rowsContainer.appendChild(row);
+    });
+
+    wrapper.appendChild(rowsContainer);
+    elements.optionsContainer.appendChild(wrapper);
+  } else {
+    const ansArr = Array.isArray(currentAnswer) ? currentAnswer : [];
+    const alphabet = ['A', 'B', 'C', 'D', 'E'];
+
+    q.sessionOptions.forEach((optionText, optIdx) => {
+      const isSelected = ansArr.includes(optIdx);
+      const optionDiv = document.createElement('div');
+      optionDiv.className = `option-item ${isSelected ? 'selected' : ''}`;
+
+      // Check if Instant Feedback should show right now
+      if (state.instantFeedback && complete) {
+        const isCorrectOption = q.sessionCorrectAnswer.includes(optIdx);
+        if (isCorrectOption) {
+          optionDiv.classList.add('is-correct');
+        } else if (isSelected && !isCorrectOption) {
+          optionDiv.classList.add('is-incorrect');
+        }
+      }
+
+      const indicatorLabel = q.type === 'boolean'
+        ? (optionText === 'True' ? 'T' : 'F')
+        : alphabet[optIdx] || (optIdx + 1);
+
+      optionDiv.innerHTML = `
+        <div class="option-indicator">${indicatorLabel}</div>
+        <div class="option-text">${escapeHtml(optionText)}</div>
+      `;
+
+      optionDiv.addEventListener('click', () => {
+        handleOptionSelect(optIdx);
+      });
+
+      elements.optionsContainer.appendChild(optionDiv);
+    });
+  }
 
   // Explanation Box
-  if (state.instantFeedback && currentAnswer.length > 0) {
+  if (state.instantFeedback && complete) {
     showExplanation(q, currentAnswer);
   } else {
     elements.explanationBox.classList.add('hidden');
@@ -767,13 +1033,17 @@ function handleOptionSelect(optIndex) {
 }
 
 function showExplanation(q, currentAnswer) {
-  const isAllCorrect = q.sessionCorrectAnswer.length === currentAnswer.length &&
-    q.sessionCorrectAnswer.every(val => currentAnswer.includes(val));
+  const grade = gradeQuestion(q, currentAnswer);
 
   elements.explanationBox.classList.remove('hidden');
-  if (isAllCorrect) {
-    elements.explanationStatus.textContent = '✅ Correct!';
+  if (grade.isCorrect) {
+    elements.explanationStatus.textContent = grade.maxPoints > 1
+      ? `✅ Correct! (${grade.earned}/${grade.maxPoints} pts)`
+      : '✅ Correct!';
     elements.explanationStatus.className = 'expl-verdict correct';
+  } else if (grade.earned > 0) {
+    elements.explanationStatus.textContent = `⚠️ Partially Correct (${grade.earned}/${grade.maxPoints} pts)`;
+    elements.explanationStatus.className = 'expl-verdict incorrect';
   } else {
     elements.explanationStatus.textContent = '❌ Incorrect';
     elements.explanationStatus.className = 'expl-verdict incorrect';
@@ -815,12 +1085,12 @@ function closeDrawer() {
 function updateNavigatorDrawer() {
   elements.drawerGrid.innerHTML = '';
 
-  state.activeQuestions.forEach((_, idx) => {
+  state.activeQuestions.forEach((q, idx) => {
     const btn = document.createElement('button');
     btn.className = 'nav-grid-btn';
     btn.textContent = idx + 1;
 
-    const isAnswered = state.userAnswers[idx] && state.userAnswers[idx].length > 0;
+    const isAnswered = isQuestionAnswered(q, state.userAnswers[idx]);
     const isCurrent = idx === state.currentIndex;
     const isFlagged = state.flaggedQuestions.has(idx);
 
@@ -839,7 +1109,7 @@ function updateNavigatorDrawer() {
 
 // Exam Submission & Grading
 function submitExamPrompt() {
-  const answeredCount = Object.keys(state.userAnswers).filter(k => state.userAnswers[k].length > 0).length;
+  const answeredCount = state.activeQuestions.filter((q, idx) => isQuestionAnswered(q, state.userAnswers[idx])).length;
   const total = state.activeQuestions.length;
   const unanswered = total - answeredCount;
 
@@ -860,6 +1130,8 @@ function finishExam() {
   stopTimer();
 
   let correctCount = 0;
+  let earnedPoints = 0;
+  let maxPoints = 0;
   const domainStats = {};
 
   // Initialize domains in stats
@@ -868,27 +1140,30 @@ function finishExam() {
   });
 
   const questionResults = state.activeQuestions.map((q, idx) => {
-    const userAns = state.userAnswers[idx] || [];
-    const isCorrect = q.sessionCorrectAnswer.length === userAns.length &&
-      q.sessionCorrectAnswer.every(val => userAns.includes(val));
+    const userAns = state.userAnswers[idx];
+    const grade = gradeQuestion(q, userAns);
 
-    if (isCorrect) correctCount++;
+    if (grade.isCorrect) correctCount++;
+    earnedPoints += grade.earned;
+    maxPoints += grade.maxPoints;
 
     if (domainStats[q.domain]) {
-      domainStats[q.domain].total++;
-      if (isCorrect) domainStats[q.domain].correct++;
+      domainStats[q.domain].total += grade.maxPoints;
+      domainStats[q.domain].correct += grade.earned;
     }
 
     return {
       question: q,
-      userAns,
-      isCorrect,
+      userAns: userAns || [],
+      isCorrect: grade.isCorrect,
+      earned: grade.earned,
+      maxPoints: grade.maxPoints,
       isFlagged: state.flaggedQuestions.has(idx)
     };
   });
 
   const total = state.activeQuestions.length;
-  const scorePercent = Math.round((correctCount / total) * 100);
+  const scorePercent = maxPoints > 0 ? Math.round((earnedPoints / maxPoints) * 100) : 0;
   const passed = scorePercent >= 70; // 70% passing threshold for GitHub certification
 
   state.examResults = {
@@ -896,9 +1171,11 @@ function finishExam() {
     mode: state.currentMode || 'Standard',
     scorePercent,
     correctCount,
+    earnedPoints,
+    maxPoints,
     total,
     passed,
-    timeSpentSeconds: state.elapsedSeconds || (120 * 60 - state.timerRemainingSeconds),
+    timeSpentSeconds: state.elapsedSeconds || Math.max(0, (60 * 60) - state.timerRemainingSeconds),
     flaggedCount: state.flaggedQuestions.size,
     domainStats,
     questionResults
@@ -988,27 +1265,54 @@ function renderReviewCards() {
     let optionsMarkup = '';
     const alphabet = ['A', 'B', 'C', 'D', 'E'];
 
-    q.sessionOptions.forEach((optText, optIdx) => {
-      const isUserChoice = item.userAns.includes(optIdx);
-      const isCorrectChoice = q.sessionCorrectAnswer.includes(optIdx);
+    if (q.type === 'dropdown') {
+      const ansArr = Array.isArray(item.userAns) ? item.userAns : [];
+      optionsMarkup = q.sessionBlanks.map((b, bIdx) => {
+        const userText = ansArr[bIdx] !== null && ansArr[bIdx] !== undefined ? b.options[ansArr[bIdx]] : '(Unanswered)';
+        const correctText = b.options[b.correct];
+        const ok = ansArr[bIdx] === b.correct;
+        return `
+          <div class="review-option ${ok ? 'correct-answer' : 'user-selected-wrong'}">
+            <strong>Blank ${bIdx + 1}:</strong> Your answer: <em>${escapeHtml(userText)}</em>
+            ${ok ? ' ✓' : ` ✗ — Correct: <strong>${escapeHtml(correctText)}</strong>`}
+          </div>
+        `;
+      }).join('');
+    } else if (q.type === 'match') {
+      const ansArr = Array.isArray(item.userAns) ? item.userAns : [];
+      optionsMarkup = q.pairs.map((p, pIdx) => {
+        const userText = ansArr[pIdx] || '(Unanswered)';
+        const ok = userText === p.match;
+        return `
+          <div class="review-option ${ok ? 'correct-answer' : 'user-selected-wrong'}">
+            <strong>${escapeHtml(p.prompt)}</strong> → ${escapeHtml(userText)}
+            ${ok ? ' ✓' : ` ✗ — Correct: <strong>${escapeHtml(p.match)}</strong>`}
+          </div>
+        `;
+      }).join('');
+    } else {
+      q.sessionOptions.forEach((optText, optIdx) => {
+        const isUserChoice = item.userAns.includes(optIdx);
+        const isCorrectChoice = q.sessionCorrectAnswer.includes(optIdx);
 
-      let optClass = 'review-option';
-      let tag = '';
+        let optClass = 'review-option';
+        let tag = '';
 
-      if (isCorrectChoice) {
-        optClass += ' correct-answer';
-        tag = ' ✓ (Correct Answer)';
-      } else if (isUserChoice && !isCorrectChoice) {
-        optClass += ' user-selected-wrong';
-        tag = ' ✗ (Your Answer)';
-      }
+        if (isCorrectChoice) {
+          optClass += ' correct-answer';
+          tag = ' ✓ (Correct Answer)';
+        } else if (isUserChoice && !isCorrectChoice) {
+          optClass += ' user-selected-wrong';
+          tag = ' ✗ (Your Answer)';
+        }
 
-      optionsMarkup += `
-        <div class="${optClass}">
-          <strong>${alphabet[optIdx] || optIdx + 1}.</strong> ${escapeHtml(optText)} ${tag}
-        </div>
-      `;
-    });
+        optionsMarkup += `
+          <div class="${optClass}">
+            <strong>${alphabet[optIdx] || optIdx + 1}.</strong> ${escapeHtml(optText)} ${tag}
+          </div>
+        `;
+      });
+    }
 
     card.innerHTML = `
       <div class="review-card-meta">
