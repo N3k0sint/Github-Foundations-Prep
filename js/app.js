@@ -988,13 +988,13 @@ function renderQuestion(index) {
       const banner = document.createElement('div');
       if (state.multiSelectWarning) {
         banner.className = 'multi-select-banner warning';
-        banner.textContent = `⚠️ ${state.multiSelectWarning}`;
+        banner.textContent = state.multiSelectWarning;
       } else if (ansArr.length === reqCount) {
         banner.className = 'multi-select-banner complete';
-        banner.textContent = `✅ ${ansArr.length} of ${reqCount} answers selected.`;
+        banner.textContent = `${ansArr.length} of ${reqCount} answers selected.`;
       } else {
         banner.className = 'multi-select-banner info';
-        banner.textContent = `📌 Select exactly ${reqCount} answers (${ansArr.length} of ${reqCount} selected).`;
+        banner.textContent = `Select exactly ${reqCount} answers (${ansArr.length} of ${reqCount} selected).`;
       }
       elements.optionsContainer.appendChild(banner);
     }
@@ -1085,14 +1085,14 @@ function showExplanation(q, currentAnswer) {
   elements.explanationBox.classList.remove('hidden');
   if (grade.isCorrect) {
     elements.explanationStatus.textContent = grade.maxPoints > 1
-      ? `✅ Correct! (${grade.earned}/${grade.maxPoints} pts)`
-      : '✅ Correct!';
+      ? `Correct (${grade.earned}/${grade.maxPoints} pts)`
+      : 'Correct';
     elements.explanationStatus.className = 'expl-verdict correct';
   } else if (grade.earned > 0) {
-    elements.explanationStatus.textContent = `⚠️ Partially Correct (${grade.earned}/${grade.maxPoints} pts)`;
+    elements.explanationStatus.textContent = `Partially Correct (${grade.earned}/${grade.maxPoints} pts)`;
     elements.explanationStatus.className = 'expl-verdict incorrect';
   } else {
-    elements.explanationStatus.textContent = '❌ Incorrect';
+    elements.explanationStatus.textContent = 'Incorrect';
     elements.explanationStatus.className = 'expl-verdict incorrect';
   }
 
