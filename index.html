@@ -5,7 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>GitHub Foundations (GH-900) Exam Simulator & Practice Exam</title>
   <link rel="icon" type="image/png" href="https://github.com/N3k0sint.png">
+  <link rel="apple-touch-icon" href="https://github.com/N3k0sint.png?size=180">
+  <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#0d1117">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="GH-900 Prep">
   <meta name="description" content="Interactive 100+ Question Exam Simulator for GitHub Foundations GH-900 Certification. Practice Exam based on Microsoft Learn, GitHub Docs, and DataCamp.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -852,5 +857,12 @@
 
   <!-- Main Application Script (ES Module) -->
   <script type="module" src="js/app.js?v=2.7.0"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
 </body>
 </html>

@@ -1,0 +1,25 @@
+{
+  "name": "GH-900 GitHub Foundations Exam Prep",
+  "short_name": "GH-900 Prep",
+  "description": "Interactive GitHub Foundations (GH-900) Exam Simulator, 184-Question Bank, Study Hub & Terminal Lab.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0d1117",
+  "theme_color": "#0d1117",
+  "icons": [
+    {
+      "src": "https://github.com/N3k0sint.png?size=192",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "https://github.com/N3k0sint.png?size=512",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
