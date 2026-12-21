@@ -2946,17 +2946,36 @@ body:has(#screen-lab.active) .app-header {
   }
 
   .study-nav-bar {
-    gap: 0.25rem;
+    flex-wrap: wrap;
+    overflow-x: visible;
+    gap: 0.35rem;
     margin-bottom: 1.25rem;
+    padding-bottom: 0.35rem;
   }
 
   .study-subtab {
-    padding: 0.65rem 0.75rem;
-    font-size: 0.82rem;
+    padding: 0.5rem 0.7rem;
+    font-size: 0.8rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .study-subtab.active {
+    background: rgba(247, 129, 102, 0.12);
+    border-color: #f78166;
+  }
+
+  .theory-modules-list,
+  .theory-module-card,
+  .theory-sections-body,
+  .theory-section-box {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
   }
 
   .theory-module-header {
-    padding: 1rem 1.15rem;
+    padding: 1rem 1.05rem;
   }
 
   .theory-module-header h3 {
@@ -2964,13 +2983,22 @@ body:has(#screen-lab.active) .app-header {
   }
 
   .theory-sections-body {
-    padding: 1rem 1.15rem;
+    padding: 1rem 1.05rem;
     gap: 1.35rem;
   }
 
-  .theory-section-box {
-    min-width: 0;
+  .theory-section-box p,
+  .theory-list,
+  .theory-list li {
+    overflow-wrap: break-word;
+    word-wrap: break-word;
     max-width: 100%;
+  }
+
+  .theory-code {
+    max-width: 100%;
+    white-space: pre-wrap;
+    word-break: break-word;
   }
 
   .theory-table {

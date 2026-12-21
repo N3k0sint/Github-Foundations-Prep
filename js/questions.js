@@ -33,11 +33,16 @@ export const QUESTION_BANK = [
   {
     id: 2,
     domain: DOMAINS.DOMAIN_1,
-    type: "boolean",
-    question: "True or False: In Git's distributed version control model, every developer has a full copy of the project history on their local machine, allowing work even without internet connectivity.",
-    options: ["True", "False"],
+    type: "single",
+    question: "How does Git's distributed version control model enable developers to continue working without an active internet connection?",
+    options: [
+      "Every developer's local clone contains a full copy of the repository and its commit history, enabling offline commits, branching, and history inspection.",
+      "Git automatically caches only the most recently edited file while deferring all branch operations until reconnected.",
+      "GitHub Desktop runs a temporary cloud proxy that syncs changes in the background when offline.",
+      "Git requires a local SQL database server to replicate commits from the central repository before going offline."
+    ],
     correctAnswer: [0],
-    explanation: "True. In a distributed version control system (DVCS) like Git, each clone contains the entire commit history and repository metadata locally, enabling offline commits, branching, and history inspection.",
+    explanation: "In a distributed version control system (DVCS) like Git, each clone contains the entire commit history and repository metadata locally, enabling offline commits, branching, and history inspection.",
     source: "Microsoft Learn"
   },
   {
@@ -73,11 +78,16 @@ export const QUESTION_BANK = [
   {
     id: 5,
     domain: DOMAINS.DOMAIN_1,
-    type: "boolean",
-    question: "True or False: Fast-forward merging occurs when the target branch has not had any new commits added since the feature branch was created.",
-    options: ["True", "False"],
+    type: "single",
+    question: "Under what condition does Git perform a fast-forward merge?",
+    options: [
+      "When the target branch has not received any new commits since the feature branch diverged from it.",
+      "When both the target branch and feature branch have new commits on different files.",
+      "When a repository administrator enables squash-and-merge in repository settings.",
+      "When two branches modify the same line of a file and Git automatically selects the newer timestamp."
+    ],
     correctAnswer: [0],
-    explanation: "True. When no competing commits exist on the base branch, Git simply moves the base branch pointer forward to point to the latest commit of the feature branch without creating an explicit merge commit.",
+    explanation: "When no competing commits exist on the base branch, Git simply moves the base branch pointer forward to point to the latest commit of the feature branch without creating an explicit merge commit.",
     source: "DataCamp"
   },
   {
@@ -143,11 +153,16 @@ export const QUESTION_BANK = [
   {
     id: 10,
     domain: DOMAINS.DOMAIN_1,
-    type: "boolean",
-    question: "True or False: GitHub Desktop and GitHub Mobile allow developers to review pull requests, triage issues, and perform Git operations without using the command line.",
-    options: ["True", "False"],
+    type: "single",
+    question: "Which GitHub tools allow developers to perform common Git operations, review pull requests, and triage notifications without using the command line?",
+    options: [
+      "GitHub Desktop and GitHub Mobile",
+      "GitHub CLI (`gh`) and Git Bash",
+      "GitHub Actions and Dependabot",
+      "GitHub Packages and Git LFS"
+    ],
     correctAnswer: [0],
-    explanation: "True. GitHub Desktop provides a graphical desktop interface for Git operations (commits, branches, diffs), while GitHub Mobile enables triaging notifications, reviewing code, and commenting on the go.",
+    explanation: "GitHub Desktop provides a graphical desktop interface for Git operations (commits, branches, diffs), while GitHub Mobile enables triaging notifications, reviewing code, and commenting on the go.",
     source: "Microsoft Learn GH-900 Outline"
   },
   {
@@ -213,11 +228,16 @@ export const QUESTION_BANK = [
   {
     id: 15,
     domain: DOMAINS.DOMAIN_1,
-    type: "boolean",
-    question: "True or False: In GitHub Enterprise Server or GitHub Enterprise Cloud, organizations can be grouped and centrally managed under an Enterprise Account.",
-    options: ["True", "False"],
+    type: "single",
+    question: "How can a large company centrally manage policies, billing, SSO, and audit logs across multiple GitHub organizations?",
+    options: [
+      "By grouping those organizations under a GitHub Enterprise Account",
+      "By linking each organization to a single personal user account with Admin permissions",
+      "By creating a shared `.github` repository inside one organization and inviting other organizations as outside collaborators",
+      "By enabling GitHub Projects across all personal accounts in the company"
+    ],
     correctAnswer: [0],
-    explanation: "True. An enterprise account sits above multiple organizations, providing enterprise administrators centralized billing, policy enforcement, single sign-on (SSO), and audit logs.",
+    explanation: "An enterprise account sits above multiple organizations, providing enterprise administrators centralized billing, policy enforcement, single sign-on (SSO), and audit logs.",
     source: "Microsoft Learn (Enterprise Architecture)"
   },
   {
@@ -238,11 +258,16 @@ export const QUESTION_BANK = [
   {
     id: 17,
     domain: DOMAINS.DOMAIN_1,
-    type: "boolean",
-    question: "True or False: The `git status` command will show untracked files, modified tracked files, and files currently staged in the index ready for commit.",
-    options: ["True", "False"],
+    type: "single",
+    question: "Which Git command displays untracked files, modified tracked files in the working directory, and changes staged in the index ready for commit?",
+    options: [
+      "`git status`",
+      "`git log --stat`",
+      "`git branch -a`",
+      "`git remote -v`"
+    ],
     correctAnswer: [0],
-    explanation: "True. `git status` displays the state of the working directory and the staging area.",
+    explanation: "`git status` displays the current state of the working directory and the staging area (index), showing untracked, modified, and staged files.",
     source: "DataCamp"
   },
   {
@@ -312,11 +337,16 @@ export const QUESTION_BANK = [
   {
     id: 22,
     domain: DOMAINS.DOMAIN_2,
-    type: "boolean",
-    question: "True or False: Marking a repository as a 'Template repository' allows other users to generate a brand new repository with the same directory structure and files, but starting with a single clean initial commit rather than copying the entire commit history.",
-    options: ["True", "False"],
+    type: "single",
+    question: "What happens to the commit history when a user generates a new repository from a GitHub Template Repository?",
+    options: [
+      "The new repository starts with the same files and directory structure but with a single clean initial commit and no upstream link.",
+      "The new repository inherits the entire parent commit history and remains linked to the upstream template for pull requests.",
+      "Only the `README.md` and `LICENSE` files are copied; all source folders must be cloned separately.",
+      "The template repository is archived automatically once a new repository is generated from it."
+    ],
     correctAnswer: [0],
-    explanation: "True. Template repositories let users scaffold new projects with a clean git history, unlike forking which preserves full parent commit history and creates an ongoing upstream link.",
+    explanation: "Template repositories let users scaffold new projects with a clean git history (one initial commit), unlike forking which preserves full parent commit history and creates an ongoing upstream link.",
     source: "Microsoft Learn & GitHub Docs"
   },
   {
@@ -352,11 +382,16 @@ export const QUESTION_BANK = [
   {
     id: 25,
     domain: DOMAINS.DOMAIN_2,
-    type: "boolean",
-    question: "True or False: GitHub Pages can host static HTML, CSS, and client-side JavaScript websites directly from a repository, but it does not support server-side languages like PHP, Python, or Ruby backends.",
-    options: ["True", "False"],
+    type: "single",
+    question: "Which type of web content is supported by GitHub Pages?",
+    options: [
+      "Static HTML, CSS, client-side JavaScript, and Jekyll sites without server-side runtime execution",
+      "Dynamic server-side PHP and Python web applications with managed SQL databases",
+      "Dockerized Node.js microservices listening on custom TCP ports",
+      "Compiled enterprise Java servlets requiring persistent backend sessions"
+    ],
     correctAnswer: [0],
-    explanation: "True. GitHub Pages is a static site hosting service. It natively supports Jekyll and static HTML/CSS/JS assets, but does not execute server-side code like Node.js, PHP, or Python.",
+    explanation: "GitHub Pages is a static site hosting service. It natively supports Jekyll and static HTML/CSS/JS assets, but does not execute server-side code like Node.js, PHP, or Python.",
     source: "Microsoft Learn Practice Assessment"
   },
   {
@@ -392,11 +427,16 @@ export const QUESTION_BANK = [
   {
     id: 28,
     domain: DOMAINS.DOMAIN_2,
-    type: "boolean",
-    question: "True or False: If a repository does not have a `LICENSE` file, the code is considered public domain and anyone can freely use, modify, and distribute it commercially.",
-    options: ["True", "False"],
-    correctAnswer: [1],
-    explanation: "False! Without an open-source license, default copyright laws apply. The creator retains all rights to their source code, meaning nobody else may reproduce, distribute, or create derivative works from the code.",
+    type: "single",
+    question: "What legal status applies to source code in a public GitHub repository that does NOT include a `LICENSE` file?",
+    options: [
+      "Default copyright laws apply; the creator retains all rights, and others cannot legally copy, distribute, or modify the code.",
+      "The code automatically enters the public domain and can be freely used commercially by anyone.",
+      "GitHub automatically applies the MIT License after 30 days so open-source forks can proceed.",
+      "Any user who forks the repository gains equal copyright ownership of the original code."
+    ],
+    correctAnswer: [0],
+    explanation: "Without an open-source license, default copyright laws apply. The creator retains all rights to their source code, meaning nobody else may reproduce, distribute, or create derivative works from the code.",
     source: "GitHub Docs (Licensing) & Microsoft Learn"
   },
 
@@ -466,11 +506,16 @@ export const QUESTION_BANK = [
   {
     id: 33,
     domain: DOMAINS.DOMAIN_3,
-    type: "boolean",
-    question: "True or False: In GitHub Projects, you can visualize and organize your items using Table views, Board (Kanban) views, and Roadmap (Gantt-style timeline) views.",
-    options: ["True", "False"],
+    type: "single",
+    question: "Which three layout views are built into modern GitHub Projects for visualizing issues and pull requests?",
+    options: [
+      "Table, Board, and Roadmap",
+      "Calendar, Mind Map, and Burndown",
+      "Kanban, Wiki, and Dependency Graph",
+      "Spreadsheet, Network Graph, and Pulse"
+    ],
     correctAnswer: [0],
-    explanation: "True. GitHub Projects (built on the modern Projects experience) allows users to switch between Table, Board, and Roadmap views to organize issues and PRs.",
+    explanation: "GitHub Projects allows users to switch between Table (spreadsheet), Board (Kanban), and Roadmap (timeline) views to organize issues and PRs.",
     source: "Official Microsoft Practice Assessment"
   },
   {
@@ -521,11 +566,16 @@ export const QUESTION_BANK = [
   {
     id: 37,
     domain: DOMAINS.DOMAIN_3,
-    type: "boolean",
-    question: "True or False: Mentioning `@username` or `@org/team-name` in an issue, PR, or comment sends a notification to that user or team members and subscribes them to future updates.",
-    options: ["True", "False"],
+    type: "single",
+    question: "What happens when you mention `@username` or `@org/team-name` in a GitHub issue, pull request, or comment?",
+    options: [
+      "GitHub sends a notification to the mentioned user or team members and subscribes them to future updates on that thread.",
+      "GitHub automatically grants the mentioned user Write access to the repository.",
+      "GitHub assigns the issue to the mentioned user and moves it to the top of the Milestone.",
+      "Nothing happens unless the mentioned user has already starred the repository."
+    ],
     correctAnswer: [0],
-    explanation: "True. @mentions alert the referenced users and automatically subscribe them to updates on that thread unless they manually unsubscribe.",
+    explanation: "@mentions alert the referenced users or team members and automatically subscribe them to updates on that thread unless they manually unsubscribe.",
     source: "GitHub Docs"
   },
   {
@@ -580,11 +630,16 @@ export const QUESTION_BANK = [
   {
     id: 41,
     domain: DOMAINS.DOMAIN_4,
-    type: "boolean",
-    question: "True or False: Secret Scanning push protection can actively prevent developers from pushing code if a recognized secret is detected in the commit, unless bypassed with a valid reason.",
-    options: ["True", "False"],
+    type: "single",
+    question: "How does GitHub Secret Scanning push protection prevent credential leaks?",
+    options: [
+      "It checks commits during `git push` and actively blocks the push if a high-confidence secret is detected, unless explicitly bypassed with a reason.",
+      "It deletes the local `.git` directory on the developer's machine whenever an API key is typed into a file.",
+      "It waits until after the pull request is merged to `main` and then sends a weekly digest email.",
+      "It automatically encrypts all `.env` files into GitHub Actions Secrets during commit."
+    ],
     correctAnswer: [0],
-    explanation: "True. When push protection is enabled, GitHub checks commits on `git push` and blocks the push if a high-confidence secret is found.",
+    explanation: "When push protection is enabled, GitHub inspects commits on `git push` and proactively blocks the push if a recognized secret is found, stopping leaks before they enter the remote repository.",
     source: "Microsoft Learn"
   },
   {
@@ -620,11 +675,16 @@ export const QUESTION_BANK = [
   {
     id: 44,
     domain: DOMAINS.DOMAIN_4,
-    type: "boolean",
-    question: "True or False: Fine-grained Personal Access Tokens (PATs) provide better security than classic PATs because they can be restricted to specific repositories and granted minimal, granular permissions with mandatory expiration dates.",
-    options: ["True", "False"],
+    type: "single",
+    question: "Why are Fine-grained Personal Access Tokens (PATs) recommended over Classic PATs for security?",
+    options: [
+      "They can be scoped to specific repositories with granular least-privilege permissions and mandatory expiration dates.",
+      "They never expire and automatically grant organization-wide admin privileges across all repositories.",
+      "They bypass two-factor authentication (2FA) and SAML SSO requirements for enterprise accounts.",
+      "They are stored in plaintext inside `.gitignore` so teams can share a single token."
+    ],
     correctAnswer: [0],
-    explanation: "True. Fine-grained PATs follow the principle of least privilege: you can limit them to selected repos and specific scopes (e.g., read-only issues), unlike classic tokens which grant wide account-level access.",
+    explanation: "Fine-grained PATs follow the principle of least privilege: you can limit them to selected repositories and specific scopes (e.g., read-only issues) with mandatory expiration dates, unlike classic tokens which grant wide account-level access.",
     source: "Microsoft Learn (Authentication)"
   },
   {
@@ -660,11 +720,16 @@ export const QUESTION_BANK = [
   {
     id: 47,
     domain: DOMAINS.DOMAIN_4,
-    type: "boolean",
-    question: "True or False: Commit signature verification uses GPG, SSH, or S/MIME keys to verify that a commit genuinely came from the registered author and was not spoofed.",
-    options: ["True", "False"],
+    type: "single",
+    question: "What does commit signature verification (using GPG, SSH, or S/MIME keys) prove on GitHub?",
+    options: [
+      "That the commit genuinely came from the registered author and was not spoofed, displaying a 'Verified' badge.",
+      "That all automated unit tests and CodeQL scans passed before the commit was pushed.",
+      "That the commit has already been approved by all users listed in `CODEOWNERS`.",
+      "That the repository's `LICENSE` file has been legally validated by GitHub."
+    ],
     correctAnswer: [0],
-    explanation: "True. Signed commits show a green 'Verified' badge on GitHub, confirming the authenticity and integrity of the author's identity.",
+    explanation: "Signed commits use GPG, SSH, or S/MIME keys and show a green 'Verified' badge on GitHub, confirming the authenticity and integrity of the author's identity.",
     source: "Microsoft Learn & GitHub Docs"
   },
   {
@@ -779,11 +844,16 @@ export const QUESTION_BANK = [
   {
     id: 55,
     domain: DOMAINS.DOMAIN_5,
-    type: "boolean",
-    question: "True or False: Self-hosted runners offer custom hardware and network access, but hosting self-hosted runners on public repositories poses security risks from malicious pull request code.",
-    options: ["True", "False"],
+    type: "single",
+    question: "Why does GitHub strongly advise AGAINST using self-hosted runners on public repositories?",
+    options: [
+      "External contributors can open pull requests from forks containing malicious code that executes directly on your private runner infrastructure.",
+      "Self-hosted runners cannot execute Linux shell commands or Docker containers on public repositories.",
+      "GitHub charges double per-minute compute fees for self-hosted runners attached to public repositories.",
+      "Self-hosted runners automatically expose all repository secrets in public pull request comments."
+    ],
     correctAnswer: [0],
-    explanation: "True. GitHub strongly recommends against using self-hosted runners on public repositories because forks can submit malicious PRs that execute arbitrary code on your internal infrastructure.",
+    explanation: "Using self-hosted runners on public repositories poses a serious security risk because forks can submit malicious PRs that execute arbitrary code on your internal infrastructure.",
     source: "GitHub Docs (Self-hosted runner security)"
   },
   {
@@ -819,11 +889,16 @@ export const QUESTION_BANK = [
   {
     id: 58,
     domain: DOMAINS.DOMAIN_5,
-    type: "boolean",
-    question: "True or False: GitHub Marketplace allows developers to discover, share, and reuse pre-built actions created by GitHub and the broader community.",
-    options: ["True", "False"],
+    type: "single",
+    question: "How do developers commonly reuse pre-built actions (such as `actions/checkout` or `actions/setup-node`) from GitHub Marketplace in a workflow?",
+    options: [
+      "By referencing the action inside a job step with the `uses:` keyword",
+      "By copying the action's source code into `.github/CODEOWNERS`",
+      "By installing the action globally using `git clone --marketplace`",
+      "By adding the action name to the repository's `FUNDING.yml` file"
+    ],
     correctAnswer: [0],
-    explanation: "True. GitHub Marketplace contains thousands of verified and community actions (like `actions/checkout` or `actions/setup-node`) that you can reference directly in your steps with `uses:`.",
+    explanation: "GitHub Marketplace hosts verified and community actions that you can reference directly in your workflow steps using the `uses:` keyword (for example, `uses: actions/checkout@v4`).",
     source: "Microsoft Learn"
   },
 
@@ -863,11 +938,16 @@ export const QUESTION_BANK = [
   {
     id: 61,
     domain: DOMAINS.DOMAIN_6,
-    type: "boolean",
-    question: "True or False: GitHub Codespaces is a cloud-hosted development environment running inside a Docker container that you can connect to via a web browser or a local VS Code instance.",
-    options: ["True", "False"],
+    type: "single",
+    question: "Which description accurately characterizes GitHub Codespaces?",
+    options: [
+      "A cloud-hosted development environment running in a Docker container that you can connect to via a web browser or local VS Code",
+      "A local-only GUI application used to resolve Git merge conflicts without internet access",
+      "A lightweight static website hosting service built into every repository's Settings tab",
+      "A command-line utility (`gh`) used exclusively to manage pull requests from a local terminal"
+    ],
     correctAnswer: [0],
-    explanation: "True. Codespaces provides complete cloud-powered developer workspaces accessible through the browser or desktop IDEs with dedicated compute and storage.",
+    explanation: "Codespaces provides complete cloud-powered developer workspaces running inside Docker containers, accessible through a web browser or desktop IDEs like VS Code.",
     source: "Microsoft Learn"
   },
   {
@@ -903,11 +983,16 @@ export const QUESTION_BANK = [
   {
     id: 64,
     domain: DOMAINS.DOMAIN_6,
-    type: "boolean",
-    question: "True or False: GitHub Copilot can generate unit tests and explain unfamiliar blocks of code when prompted in Copilot Chat.",
-    options: ["True", "False"],
+    type: "single",
+    question: "Which GitHub Copilot Chat slash commands help developers automatically generate unit tests and clarify unfamiliar blocks of code?",
+    options: [
+      "`/tests` and `/explain`",
+      "`/compile` and `/deploy`",
+      "`/branch` and `/merge`",
+      "`/audit` and `/secret`"
+    ],
     correctAnswer: [0],
-    explanation: "True. Copilot Chat supports slash commands like `/tests` to generate unit tests and `/explain` to clarify code structure and logic.",
+    explanation: "Copilot Chat supports slash commands such as `/tests` to generate unit tests, `/explain` to clarify code structure and logic, and `/fix` to propose bug fixes.",
     source: "Microsoft Learn GH-900"
   },
   {
@@ -962,11 +1047,16 @@ export const QUESTION_BANK = [
   {
     id: 68,
     domain: DOMAINS.DOMAIN_2,
-    type: "boolean",
-    question: "True or False: A repository Wiki has its own independent Git repository behind the scenes that can be cloned and pushed to using standard Git commands.",
-    options: ["True", "False"],
+    type: "single",
+    question: "How can maintainers edit a GitHub repository's Wiki pages locally using standard Git commands?",
+    options: [
+      "By cloning the Wiki's own backing Git repository (ending in `.wiki.git`), editing the Markdown files locally, and pushing commits back",
+      "By editing files inside the main repository's `.github/wiki/` folder and opening a pull request",
+      "By exporting the Wiki as a PDF and uploading it to GitHub Releases",
+      "GitHub Wikis do not use Git and can only be edited through the GitHub web interface"
+    ],
     correctAnswer: [0],
-    explanation: "True. Every GitHub repository Wiki is itself a Git repository ending with `.wiki.git`, which maintainers can clone locally to edit Markdown files with their favorite local editor.",
+    explanation: "Every GitHub repository Wiki is itself an independent Git repository ending with `.wiki.git`, which maintainers can clone locally to edit Markdown files and push changes.",
     source: "GitHub Docs (Wikis)"
   },
   {
@@ -1002,11 +1092,16 @@ export const QUESTION_BANK = [
   {
     id: 71,
     domain: DOMAINS.DOMAIN_3,
-    type: "boolean",
-    question: "True or False: Draft Pull Requests allow you to open a pull request to get early feedback and run CI checks while signaling that the PR is still work-in-progress and not ready for final merge.",
-    options: ["True", "False"],
+    type: "single",
+    question: "What is the primary purpose of opening a Draft Pull Request on GitHub?",
+    options: [
+      "To get early feedback and run CI checks while signaling that the work is still in progress and preventing accidental merging until marked 'Ready for review'",
+      "To hide the pull request privately so only repository administrators can view the code diff",
+      "To automatically bypass all branch protection rules and required code owner reviews",
+      "To save uncommitted local changes to GitHub without creating a Git branch"
+    ],
     correctAnswer: [0],
-    explanation: "True. Draft PRs cannot be merged until marked as 'Ready for review', making them ideal for work-in-progress visibility without premature merging.",
+    explanation: "Draft Pull Requests cannot be merged until marked as 'Ready for review', making them ideal for early feedback, CI visibility, and work-in-progress collaboration without premature merging.",
     source: "Official Microsoft Practice Assessment"
   },
   {
@@ -1042,11 +1137,16 @@ export const QUESTION_BANK = [
   {
     id: 74,
     domain: DOMAINS.DOMAIN_4,
-    type: "boolean",
-    question: "True or False: Private Vulnerability Reporting allows security researchers to report security vulnerabilities privately and securely to repository maintainers directly on GitHub without disclosing the vulnerability publicly.",
-    options: ["True", "False"],
+    type: "single",
+    question: "What does Private Vulnerability Reporting enable on a public GitHub repository?",
+    options: [
+      "It allows security researchers to confidentially report vulnerabilities directly to maintainers on GitHub so a fix can be prepared before public disclosure.",
+      "It hides all open public issues and pull requests from non-maintainers.",
+      "It automatically patches vulnerable npm and Python dependencies without creating pull requests.",
+      "It restricts cloning of the repository to users who have enabled SAML SSO."
+    ],
     correctAnswer: [0],
-    explanation: "True. Private vulnerability reporting provides a private channel for security researchers and repository maintainers to discuss, triage, and collaborate on security fixes before public release.",
+    explanation: "Private Vulnerability Reporting provides a secure, private channel for security researchers and repository maintainers to discuss, triage, and collaborate on security fixes before public release.",
     source: "Microsoft Learn GH-900"
   },
   {
@@ -1142,11 +1242,16 @@ export const QUESTION_BANK = [
   {
     id: 81,
     domain: DOMAINS.DOMAIN_3,
-    type: "boolean",
-    question: "True or False: GitHub allows creating 'Issue Forms' using YAML syntax that define structured form fields (text inputs, dropdowns, checkboxes) rather than free-form Markdown text.",
-    options: ["True", "False"],
+    type: "single",
+    question: "How do GitHub 'Issue Forms' improve upon free-form Markdown issue templates?",
+    options: [
+      "They use YAML files in `.github/ISSUE_TEMPLATE/` to render structured web form inputs (dropdowns, checkboxes, required text fields) with validation.",
+      "They automatically close any issue that is not assigned to a Milestone within 24 hours.",
+      "They allow anonymous users without a GitHub account to submit bug reports.",
+      "They convert every submitted issue directly into a pull request on the `main` branch."
+    ],
     correctAnswer: [0],
-    explanation: "True. Issue forms (configured via YAML files in `.github/ISSUE_TEMPLATE/`) provide structured form fields with validation for cleaner bug reports.",
+    explanation: "Issue Forms (configured via YAML files in `.github/ISSUE_TEMPLATE/`) provide structured form fields with built-in validation so contributors submit consistent, actionable bug reports.",
     source: "Microsoft Learn"
   },
   {
@@ -1167,11 +1272,16 @@ export const QUESTION_BANK = [
   {
     id: 83,
     domain: DOMAINS.DOMAIN_5,
-    type: "boolean",
-    question: "True or False: The `GITHUB_TOKEN` secret is automatically created by GitHub for every workflow run and provides temporary permissions to authenticate against the GitHub API.",
-    options: ["True", "False"],
+    type: "single",
+    question: "What is the role of the `GITHUB_TOKEN` secret in a GitHub Actions workflow?",
+    options: [
+      "It is automatically provisioned by GitHub for each workflow run to provide temporary, scoped authentication to the GitHub API.",
+      "It is a permanent personal access token that repository admins must manually generate and paste into every YAML file.",
+      "It is an SSH key used exclusively to connect to self-hosted Windows runners.",
+      "It is a billing token required to enable GitHub Pages on public repositories."
+    ],
     correctAnswer: [0],
-    explanation: "True. GitHub automatically provisions a temporary `GITHUB_TOKEN` for each workflow job, with permissions that can be fine-tuned using the `permissions:` key in YAML.",
+    explanation: "GitHub automatically creates a temporary `GITHUB_TOKEN` for each workflow run to authenticate against the GitHub API, and its scopes can be restricted using the `permissions:` key.",
     source: "Microsoft Learn"
   },
   {
@@ -1207,11 +1317,16 @@ export const QUESTION_BANK = [
   {
     id: 86,
     domain: DOMAINS.DOMAIN_7,
-    type: "boolean",
-    question: "True or False: Creating a special repository named exactly after your GitHub username with a `README.md` file will display that README on your public GitHub profile.",
-    options: ["True", "False"],
+    type: "single",
+    question: "How do you create a custom Profile README that displays at the top of your public GitHub profile page?",
+    options: [
+      "Create a public repository named exactly the same as your GitHub username (e.g., `octocat/octocat`) with a root `README.md` file.",
+      "Upload a file named `PROFILE.md` inside any starred repository.",
+      "Enable GitHub Pages on a private repository named `bio`.",
+      "Edit the `CODEOWNERS` file in your organization's `.github` repository."
+    ],
     correctAnswer: [0],
-    explanation: "True. A public repository matching your username (e.g. `octocat/octocat`) with a root `README.md` acts as your profile README.",
+    explanation: "A public repository matching your exact GitHub username (e.g., `octocat/octocat`) containing a root `README.md` automatically renders as your GitHub profile README.",
     source: "Microsoft Learn & GitHub Docs"
   },
   {
@@ -1262,11 +1377,16 @@ export const QUESTION_BANK = [
   {
     id: 90,
     domain: DOMAINS.DOMAIN_6,
-    type: "boolean",
-    question: "True or False: You can prebuild Codespaces so that developers can launch large repositories with pre-installed dependencies and pre-compiled assets in seconds instead of waiting for a cold container build.",
-    options: ["True", "False"],
+    type: "single",
+    question: "What is the main benefit of configuring Codespace Prebuilds for a large repository?",
+    options: [
+      "Dependencies, extensions, and build caches are assembled ahead of time so developers can launch ready-to-code Codespaces in seconds instead of waiting for a cold build.",
+      "Prebuilds allow Codespaces to run completely offline without an internet connection.",
+      "Prebuilds automatically convert a repository's private branches into a public GitHub Pages site.",
+      "Prebuilds eliminate the need for a `.devcontainer/devcontainer.json` file."
+    ],
     correctAnswer: [0],
-    explanation: "True. Codespace prebuilds automatically prepare dependencies, extensions, and build caches ahead of time, dramatically cutting startup times.",
+    explanation: "Codespace Prebuilds automatically prepare dependencies, extensions, and build caches ahead of time, dramatically reducing startup times for complex repositories.",
     source: "Microsoft Learn GH-900"
   },
   {
@@ -1302,11 +1422,16 @@ export const QUESTION_BANK = [
   {
     id: 93,
     domain: DOMAINS.DOMAIN_3,
-    type: "boolean",
-    question: "True or False: In a repository with branch protection, an administrator can bypass protections if the 'Do not allow bypassing the above settings' (or 'Include administrators') rule is NOT enforced.",
-    options: ["True", "False"],
+    type: "single",
+    question: "In a repository with branch protection enabled on `main`, what happens if 'Do not allow bypassing the above settings' is NOT checked?",
+    options: [
+      "Repository administrators can still bypass the branch protection rules and push or merge directly.",
+      "All users with Read permission can bypass the branch protection rules.",
+      "No one—including administrators—can merge pull requests until the rule is deleted.",
+      "Branch protection is disabled for all non-admin contributors as well."
+    ],
     correctAnswer: [0],
-    explanation: "True. By default, repository administrators can bypass branch rules unless 'Do not allow bypassing' (previously 'Include administrators') is explicitly checked.",
+    explanation: "By default, repository administrators can bypass classic branch protection rules unless 'Do not allow bypassing the above settings' (previously 'Include administrators') is explicitly enforced.",
     source: "Official Microsoft Practice Assessment"
   },
   {
@@ -1357,11 +1482,16 @@ export const QUESTION_BANK = [
   {
     id: 97,
     domain: DOMAINS.DOMAIN_1,
-    type: "boolean",
-    question: "True or False: `git reset --hard` completely discards all uncommitted changes in both the staging area and the working directory, returning files to the state of the target commit.",
-    options: ["True", "False"],
+    type: "single",
+    question: "What is the effect of running `git reset --hard <commit>` in a local Git repository?",
+    options: [
+      "It moves the branch pointer to the target commit and permanently discards all uncommitted changes in both the staging area and the working directory.",
+      "It moves the branch pointer to the target commit while keeping all modified files staged in the index.",
+      "It creates a new inverse commit on top of the current branch without altering commit history.",
+      "It stashes all uncommitted files onto the stash stack so they can be restored with `git stash pop`."
+    ],
     correctAnswer: [0],
-    explanation: "True. `git reset --hard` is a destructive operation that wipes out uncommitted changes in both staging and the working tree.",
+    explanation: "`git reset --hard` is a destructive operation that resets HEAD, the staging area (index), and the working directory to match the target commit, discarding uncommitted changes.",
     source: "DataCamp"
   },
   {
@@ -1397,11 +1527,16 @@ export const QUESTION_BANK = [
   {
     id: 100,
     domain: DOMAINS.DOMAIN_4,
-    type: "boolean",
-    question: "True or False: Secret scanning is available for free on all public repositories on GitHub.com.",
-    options: ["True", "False"],
+    type: "single",
+    question: "Which GitHub repositories receive Secret Scanning alerts for free on GitHub.com?",
+    options: [
+      "All public repositories",
+      "Only private repositories under GitHub Enterprise Cloud",
+      "Only repositories with at least 100 stars and a `SECURITY.md` file",
+      "Only repositories that have enabled self-hosted GitHub Actions runners"
+    ],
     correctAnswer: [0],
-    explanation: "True. GitHub provides secret scanning alerts for free on all public repositories to help protect the open-source ecosystem.",
+    explanation: "GitHub provides Secret Scanning alerts for free on all public repositories on GitHub.com to help protect the open-source ecosystem.",
     source: "Microsoft Learn & GitHub Docs"
   },
   {
@@ -1437,11 +1572,16 @@ export const QUESTION_BANK = [
   {
     id: 103,
     domain: DOMAINS.DOMAIN_1,
-    type: "boolean",
-    question: "True or False: `git checkout <branch>` and `git switch <branch>` both switch the active working branch in modern versions of Git.",
-    options: ["True", "False"],
+    type: "single",
+    question: "Which two Git commands can both be used to switch your active working branch to an existing branch named `feature/ui`?",
+    options: [
+      "`git switch feature/ui` and `git checkout feature/ui`",
+      "`git merge feature/ui` and `git rebase feature/ui`",
+      "`git branch feature/ui` and `git fetch feature/ui`",
+      "`git reset feature/ui` and `git revert feature/ui`"
+    ],
     correctAnswer: [0],
-    explanation: "True. `git switch` was introduced in Git 2.23 as an intuitive command dedicated specifically to switching branches, while `git checkout` remains supported for backward compatibility.",
+    explanation: "`git switch` was introduced in Git 2.23 as a clearer command dedicated specifically to switching branches, while `git checkout` remains supported for backward compatibility.",
     source: "DataCamp"
   },
   {
@@ -1477,11 +1617,16 @@ export const QUESTION_BANK = [
   {
     id: 106,
     domain: DOMAINS.DOMAIN_4,
-    type: "boolean",
-    question: "True or False: Dependabot can generate automated pull requests to update dependencies even when there are no known security vulnerabilities, keeping libraries continuously up to date.",
-    options: ["True", "False"],
+    type: "single",
+    question: "Which Dependabot feature automatically opens pull requests on a schedule to keep packages up to date even when there are NO known security vulnerabilities?",
+    options: [
+      "Dependabot Version Updates (configured via `.github/dependabot.yml`)",
+      "Dependabot Security Alerts",
+      "Secret Scanning Push Protection",
+      "CodeQL Default Setup"
+    ],
     correctAnswer: [0],
-    explanation: "True. Dependabot Version Updates (configured via `dependabot.yml`) regularly check package registries and submit PRs to upgrade dependencies to their latest versions.",
+    explanation: "Dependabot Version Updates (configured via `.github/dependabot.yml`) regularly check package registries and open PRs to upgrade dependencies to newer versions even without a CVE.",
     source: "Microsoft Learn"
   },
   {
@@ -1532,11 +1677,16 @@ export const QUESTION_BANK = [
   {
     id: 110,
     domain: DOMAINS.DOMAIN_2,
-    type: "boolean",
-    question: "True or False: You can configure GitHub to automatically delete head branches after pull requests are merged.",
-    options: ["True", "False"],
+    type: "single",
+    question: "Where can a repository maintainer configure GitHub to automatically delete head branches immediately after pull requests are merged?",
+    options: [
+      "In Repository Settings under the 'General' tab (Pull Requests section)",
+      "Inside the repository's `.gitignore` file",
+      "By adding `delete-branch: true` to `CODEOWNERS`",
+      "Head branches can only be deleted manually using `git push origin --delete`"
+    ],
     correctAnswer: [0],
-    explanation: "True. Under repository Settings > General, maintainers can enable 'Automatically delete head branches' to keep the repository branch list clean.",
+    explanation: "Under Repository Settings > General > Pull Requests, maintainers can enable 'Automatically delete head branches' to keep the repository branch list clean after merges.",
     source: "Microsoft Learn & GitHub Docs"
   },
   {
@@ -1572,21 +1722,31 @@ export const QUESTION_BANK = [
   {
     id: 113,
     domain: DOMAINS.DOMAIN_5,
-    type: "boolean",
-    question: "True or False: If a step in a GitHub Actions job fails, subsequent steps in that job will be skipped by default unless configured with conditions like `if: always()`.",
-    options: ["True", "False"],
+    type: "single",
+    question: "In a GitHub Actions job, what happens by default if a step exits with an error, and how can you force a cleanup step to run anyway?",
+    options: [
+      "Subsequent steps in the job are skipped by default; add `if: always()` (or `if: failure()`) to the cleanup step to ensure it runs.",
+      "Subsequent steps continue running automatically unless `stop-on-error: true` is declared.",
+      "The entire repository is rolled back to the previous commit automatically.",
+      "GitHub automatically retries the failing step five times before moving to the next step."
+    ],
     correctAnswer: [0],
-    explanation: "True. By default, if any step returns a non-zero exit code, subsequent steps are skipped. Using `if: always()` or `if: failure()` allows cleanup or notification steps to run.",
+    explanation: "By default, if any step returns a non-zero exit code, subsequent steps in that job are skipped. Using `if: always()` or `if: failure()` ensures cleanup or notification steps still run.",
     source: "Microsoft Learn"
   },
   {
     id: 114,
     domain: DOMAINS.DOMAIN_6,
-    type: "boolean",
-    question: "True or False: GitHub Copilot can be configured at the organization or enterprise level to block suggestions that match public code on GitHub.",
-    options: ["True", "False"],
+    type: "single",
+    question: "How can an organization or enterprise administrator prevent GitHub Copilot from outputting code suggestions that verbatim-match public repositories on GitHub?",
+    options: [
+      "By configuring the 'Suggestions matching public code' (duplication detection filter) policy to Blocked at the organization or enterprise level",
+      "By adding a `.copilotignore` line inside `.gitignore`",
+      "By disabling Secret Scanning on all private repositories",
+      "Copilot policies can only be changed individually by each developer in VS Code"
+    ],
     correctAnswer: [0],
-    explanation: "True. Administrators can enable or disable the 'Suggestions matching public code (duplication detection filter)' policy to prevent Copilot from outputting verbatim public snippets.",
+    explanation: "Administrators can enable the 'Suggestions matching public code' duplication detection policy at the organization or enterprise level to block Copilot suggestions that match public code on GitHub.",
     source: "Microsoft Learn GH-900 & GitHub Docs"
   },
   {

@@ -1,9 +1,9 @@
 // GitHub Foundations Exam Simulator & Practice Bank - Application Logic
-import { QUESTION_BANK, DOMAINS } from './questions.js?v=2.6.0';
-import { GIT_COMMANDS, GITHUB_CLI_COMMANDS, REPOSITORY_FILES } from './studyData.js?v=2.6.0';
-import { THEORY_MODULES } from './theoryData.js?v=2.6.0';
-import { VirtualTerminal } from './terminalEngine.js?v=2.6.0';
-import { LAB_LESSONS } from './labLessons.js?v=2.6.0';
+import { QUESTION_BANK, DOMAINS } from './questions.js?v=2.7.0';
+import { GIT_COMMANDS, GITHUB_CLI_COMMANDS, REPOSITORY_FILES } from './studyData.js?v=2.7.0';
+import { THEORY_MODULES } from './theoryData.js?v=2.7.0';
+import { VirtualTerminal } from './terminalEngine.js?v=2.7.0';
+import { LAB_LESSONS } from './labLessons.js?v=2.7.0';
 
 // Application State
 const state = {
@@ -634,11 +634,12 @@ function handleModeSelect(mode) {
       questions = shuffleArray(QUESTION_BANK).slice(0, 20);
       break;
 
+    case 'interactive-drill':
     case 'true-false-drill':
-      // All True / False questions
+      // Dropdown, Drag-and-Drop Match, and Multi-Select questions
       state.instantFeedback = true;
       state.timerEnabled = false;
-      questions = shuffleArray(QUESTION_BANK.filter(q => q.type === 'boolean'));
+      questions = shuffleArray(QUESTION_BANK.filter(q => q.type === 'dropdown' || q.type === 'match' || q.type === 'multiple'));
       break;
 
     case 'domain-practice':

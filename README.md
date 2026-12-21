@@ -11,7 +11,7 @@ Interactive, high-yield practice assessment simulator for the **GitHub Foundatio
 1. **184 High-Yield Question Bank**:
    - Covers all 7 official exam domains.
    - Includes real question patterns from the Official Microsoft Practice Assessment.
-   - Question types: **Single-Choice**, **Multi-Select (with partial credit)**, **Dropdown Fill-in-the-Blank**, **Drag-and-Drop / Matching**, and **True / False drills**.
+   - Question types: **Single-Choice**, **Multi-Select (with partial credit)**, **Dropdown Fill-in-the-Blank**, and **Drag-and-Drop / Matching**.
 
 2. **Interactive Study Hub & Comprehensive Theory**:
    - In-depth conceptual study modules for all 7 exam domains (DVCS architecture, commit objects & HEAD, fast-forward vs 3-way merges, GitHub Flow, repository governance files, issues vs discussions, Projects, teams & InnerSource, 2FA/SAML/EMU, GHAS, Actions CI/CD, Codespaces, Copilot & GitHub Community).
@@ -24,7 +24,7 @@ Interactive, high-yield practice assessment simulator for the **GitHub Foundatio
    - Embedded `nano` editor, multi-tier hints, solution viewer, automated task grading.
    - **10 Guided Scenarios** + Open Sandbox.
 
-4. **Multiple Practice Modes**: Real GH-900 Exam Mode (50 Qs / 60 min, No T/F), Microsoft Style (50 Qs), Quick Sprint (20 Qs), True/False Drill, Domain Focus, Full Bank.
+4. **Multiple Practice Modes**: Real GH-900 Exam Mode (50 Qs / 60 min), Microsoft Style (50 Qs), Quick Sprint (20 Qs), Interactive Formats Drill (Dropdown, Match & Multi-Select), Domain Focus, Full Bank.
 
 5. **Diagnostic Analytics**: Domain accuracy bars, question navigator, flagging, LocalStorage history, Dark/Light mode.
 

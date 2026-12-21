@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>GitHub Foundations (GH-900) Exam Simulator & Practice Exam</title>
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/png" href="https://github.com/N3k0sint.png">
   <meta name="theme-color" content="#0d1117">
   <meta name="description" content="Interactive 100+ Question Exam Simulator for GitHub Foundations GH-900 Certification. Practice Exam based on Microsoft Learn, GitHub Docs, and DataCamp.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=2.6.0">
+  <link rel="stylesheet" href="css/style.css?v=2.7.0">
 </head>
 <body class="dark-theme">
   <!-- App Container -->
@@ -78,7 +78,7 @@
             <div class="bank-stats-row">
               <div class="stat-pill"><strong id="stat-total-q">184</strong> Questions in Bank</div>
               <div class="stat-pill"><strong>7</strong> Official Domains</div>
-              <div class="stat-pill"><strong>5</strong> Exam Formats (Single, Multi, Dropdown, Match, T/F)</div>
+              <div class="stat-pill"><strong>4</strong> Exam Formats (Single, Multi, Dropdown, Match)</div>
               <div class="stat-pill highlight"><strong>100%</strong> Dynamic Option Rotation</div>
             </div>
           </div>
@@ -133,19 +133,19 @@
             <button class="btn-secondary btn-block btn-start-mode" data-mode="quick-sprint">Start Quick Sprint</button>
           </div>
 
-          <!-- True / False Drill -->
-          <div class="mode-card" data-mode="true-false-drill">
+          <!-- Interactive Formats Drill -->
+          <div class="mode-card" data-mode="interactive-drill">
             <div class="mode-card-header">
-              <h3>True &amp; False Mastery</h3>
-              <span class="mode-badge amber">Rapid Fire</span>
+              <h3>Interactive Formats Drill</h3>
+              <span class="mode-badge amber">Exam Formats</span>
             </div>
-            <p>Focus specifically on high-yield True or False concept validation questions across all domains.</p>
+            <p>Practice Microsoft's trickier non-single question formats: In-Sentence Dropdowns, Drag-and-Drop Matching, and Multi-Select.</p>
             <div class="card-meta">
-              <span>Concepts Check</span>
+              <span>Dropdown &amp; Match</span>
               <span>•</span>
-              <span>All T/F Questions</span>
+              <span>Multi-Select</span>
             </div>
-            <button class="btn-secondary btn-block btn-start-mode" data-mode="true-false-drill">Start T/F Drill</button>
+            <button class="btn-secondary btn-block btn-start-mode" data-mode="interactive-drill">Start Formats Drill</button>
           </div>
 
           <!-- Domain Practice -->
@@ -761,7 +761,7 @@
             Complete exam simulator with 184 official-style questions, hands-on simulated Bash/Git terminal sandbox, and comprehensive theory synthesized from Microsoft Learn GH-900 and GitHub Docs.
           </p>
           <div class="footer-version-tag">
-            <span class="status-indicator"></span> Platform v2.6.0 • Created by N3k0sint
+            <span class="status-indicator"></span> Platform v2.7.0 • Created by N3k0sint
           </div>
         </div>
 
@@ -772,7 +772,7 @@
               <li><button type="button" class="footer-link-btn" id="footer-btn-full">Real Exam Mode (50 Qs / 60m)</button></li>
               <li><button type="button" class="footer-link-btn" id="footer-btn-ms">Microsoft Style (50 Qs)</button></li>
               <li><button type="button" class="footer-link-btn" id="footer-btn-sprint">Quick Sprint (20 Qs)</button></li>
-              <li><button type="button" class="footer-link-btn" id="footer-btn-tf">True / False Mastery</button></li>
+              <li><button type="button" class="footer-link-btn" id="footer-btn-tf">Interactive Formats Drill</button></li>
               <li><button type="button" class="footer-link-btn" id="footer-btn-custom">Topic Drill by Domain</button></li>
             </ul>
           </div>
@@ -851,6 +851,6 @@
   </div>
 
   <!-- Main Application Script (ES Module) -->
-  <script type="module" src="js/app.js?v=2.6.0"></script>
+  <script type="module" src="js/app.js?v=2.7.0"></script>
 </body>
 </html>
