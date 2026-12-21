@@ -86,8 +86,8 @@ Github-Foundations-Prep/
 ## 👤 Author & Credits
 
 - **Creator**: **N3k0sint**
-- **Version**: v2.5.0
-- **License**: MIT
+- **Version**: v2.7.0
+- **License**: GNU General Public License v3.0 ([LICENSE](LICENSE))
 
 ---
 
